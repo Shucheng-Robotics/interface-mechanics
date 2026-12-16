@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动平层 · 力与速度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#17334a;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1110px;margin:26px auto;padding:26px clamp(17px,4vw,48px);background:white;border-top:5px solid #006e64}a{color:#00675e}h1{font-size:clamp(25px,4vw,32px);margin:.6em 0 .1em}h2{font-size:18px}p{margin:.45em 0 1em}button{border:1px solid #a3b8bb;border-radius:5px;color:#135c57;background:white;font:inherit;cursor:pointer;padding:4px 10px}button:hover{background:#e7f3ef}input{color:#003d44;accent-color:#007367;display:block;width:100%;font-size:16px}input[type=number]{padding:7px;border:1px solid #b7c8ce;border-radius:4px;margin-top:5px}.controls{padding:19px;background:#eef6f4}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row label{flex:1 1 130px;min-width:110px}output{font-weight:650;font-size:1.2em}.show{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plots section{min-width:0}.out{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin:20px 0}.out div{border-top:2px solid #27736a;padding:.4em 0}.out b{font-variant-numeric:tabular-nums;display:block;font-size:1.43rem}.sub{color:#536a78;font-size:.92em}svg{width:100%;height:auto;display:block}.orange{color:#ab4520}.teal{color:#007367}#warn{color:#952409}details{border-top:1px solid #d1dddc;padding:1em 0}summary{cursor:pointer}code{overflow-wrap:anywhere}@media(max-width:740px){.out{grid-template-columns:1fr 1fr}.plots{grid-template-columns:1fr}main{margin:0 auto}}
+</style></head>
+<body><main>
+<a href="index.html">← 移动平层推导</a>
+<h1>施加多大的力，平层会以多快的速度移动？</h1>
+<p>算例 B · 外加线性参考浓度场整体平移，两端化学势均为零。所有输入使用同一套无量纲单位。拖动载荷可查看非线性响应和浓度分布。</p>
+<div class="controls">
+<div class="show"><label for="f">归一化载荷 <i>F</i> / (aΔ²)</label><output id="fv"></output></div>
+<input id="f" type="range" min="-0.48" max="0.48" step="0.001" value="0.4">
+<div class="row" style="margin:10px 0 18px">
+<button data-load="-0.16">反向 −0.16</button><button data-load="0">静止</button><button data-load="0.16">载荷 0.16</button><button data-load="0.4">载荷 0.40</button><button id="reset">恢复默认值</button></div>
+<div class="row">
+<label>总厚度 h<input id="h" type="number" min="0.001" max="100" step="any" value="1"></label>
+<label>能量系数 a<input id="a" type="number" min="0.001" max="100" step="any" value="1"></label>
+<label>迁移率 D<input id="d" type="number" min="0.001" max="100" step="any" value="1"></label>
+<label>浓度差 Δ<input id="dc" type="number" min="0.001" max="100" step="any" value="1"></label></div>
+<span id="warn" role="alert"></span></div>
+<div id="result">
+<div class="out" aria-live="polite">
+<div>速度 V<b id="speed"></b></div><div>低速近似 V<b class="orange" id="lin"></b></div><div>扩散阻力 b<b id="drag"></b></div><div>耗散 F V<b id="power"></b></div></div>
+<p id="metric"></p>
+<div class="plots"><section><h2>力与速度</h2>
+<svg viewBox="0 0 460 314" id="curve" role="img" aria-label="归一化载荷随 Péclet 数的精确曲线与低速近似"></svg>
+<p class="sub"><span class="teal">实线为精确响应</span>，<span class="orange">虚线为低速近似</span>。圆点为当前输入。无限大速度对应的极限载荷幅值为 0.5。</p></section>
+<section><h2>沿层厚度的归一化浓度</h2>
+<svg viewBox="0 0 460 314" id="prof" role="img" aria-label="浓度与参考浓度沿厚度的位置分布"></svg>
+<p class="sub"><span class="teal">实线为实际浓度</span>，<span class="orange">虚线为参考浓度</span>。两者之差等于 μ / (aΔ)。负载方向改变时，偏离的方向随之变化。</p></section></div>
+</div>
+<details open><summary>计算方法和边界</summary>
+<p>令 p = Vh/(aD)，用二分法解 <code>F/(aΔ²) = coth(p/2)/2 − 1/p</code>。在 p = 0 附近使用级数。改变 a 或 Δ 时固定归一化载荷，因此实际外力也会改变。浓度以 C<sub>−</sub> 为基准，以 Δ 为单位。此模型计算维持外场移动的耗散，未加入其他迁移阻力，未用实验数据标定。</p></details>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const value=id=>el(id).valueAsNumber
+const fmt=v=>Number(v.toPrecision(6)).toString()
+function W(p){return Math.abs(p)<.05?p*(1/12-p*p/720+p**4/30240-p**6/1209600):.5/Math.tanh(p/2)-1/p}
+function solve(f){if(f===0)return 0;let lo=-64,hi=64;for(let k=0;k<75;k++){let m=(lo+hi)/2;if(W(m)<f)lo=m;else hi=m}return (lo+hi)/2}
+function draw(id,xs,ys,fx,gx,xt,yt,point){
+ const X=x=>64+369*(x-xs[0])/(xs.at(-1)-xs[0]),Y=y=>263-231*(y-ys[0])/(ys.at(-1)-ys[0])
+ const line=(x1,y1,x2,y2,c='#d5e1e2')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="'+c+'"/>'
+ const label=(x,y,t,a='middle')=>'<text font-size="14" fill="#39556a" text-anchor="'+a+'" x="'+x+'" y="'+y+'">'+t+'</text>'
+ let html=label(10,17,yt,'start')+label(249,309,xt)
+ for(const x of xs)html+=line(X(x),32,X(x),263)+label(X(x),282,x)
+ for(const y of ys)html+=line(64,Y(y),433,Y(y))+label(55,Y(y)+5,y,'end')
+ const path=fn=>Array.from({length:601},(_,i)=>{const x=xs[0]+i*(xs.at(-1)-xs[0])/600;return (i?'L':'M')+X(x)+' '+Y(fn(x))}).join(' ')
+ html+='<defs><clipPath id="cl'+id+'"><rect x="64" y="32" width="369" height="231"/></clipPath></defs><g fill="none" stroke-width="3" clip-path="url(#cl'+id+')"><path d="'+path(fx)+'" stroke="#007367"/><path d="'+path(gx)+'" stroke="#bc4f20" stroke-width="2.4" stroke-dasharray="6 5"/></g>'
+ if(point)html+='<circle r="6" fill="#123049" stroke="#fff" stroke-width="2" cx="'+X(point[0])+'" cy="'+Y(point[1])+'"/>'
+ el(id).innerHTML=html
+}
+function update(){
+ const [f,h,a,D,dc]=['f','h','a','d','dc'].map(value)
+ el('fv').textContent=f.toFixed(3)
+ const good=[h,a,D,dc].every(x=>x>=.001&&x<=100)
+ el('warn').textContent=good?'':'参数范围为 0.001 至 100。';el('result').hidden=!good;if(!good)return
+ const p=solve(f),V=p*a*D/h,b0=h*dc**2/(12*D),F=f*a*dc**2
+ for(const [k,v] of Object.entries({speed:V,lin:12*f*a*D/h,drag:p?F/V:b0,power:F*V}))el(k).textContent=fmt(v)
+ el('metric').textContent='Pe = '+fmt(p)+'，实际外力 F = '+fmt(F)+'，渗透率 L = '+fmt(D/h)+'，低速阻力 b₀ = '+fmt(b0)+'。'+(p?'线性近似低估速度幅值 '+(100*(1-12*f/p)).toFixed(1)+'%。':'')
+ const span=Math.abs(p)>16?52:Math.abs(p)>8?16:8
+ draw('curve',[-span,-span/2,0,span/2,span],[-.5,-.25,0,.25,.5],W,x=>x/12,'Pe = Vh/(aD)','F / (aΔ²)',[p,f])
+ draw('prof',[0,.25,.5,.75,1],[0,.25,.5,.75,1],x=>p?Math.expm1(-p*x)/Math.expm1(-p):x,x=>x,'x = (ζ + ε) / h','(C − C₋) / Δ')
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=update)
+document.querySelectorAll('[data-load]').forEach(e=>e.onclick=()=>{el('f').value=e.dataset.load;update()})
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);update()}
+update()
+</script></body></html>

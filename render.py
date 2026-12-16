@@ -1,0 +1,79 @@
+"""Build self-contained HTML (native MathML) with Python >=3.10 and Pandoc 3."""
+import base64
+import html
+from pathlib import Path
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent
+CSS = (ROOT / "style.css").read_text(encoding="utf-8-sig")
+NOTES = ["configurational-force/index.md", "configurational-force/zh.md",
+         "moving-planar-layer/index.md"]
+
+
+def render(src):
+    text = src.read_text(encoding="utf-8-sig")
+    first, rest = text.split("\n", 1)
+    assert first.startswith("# "), first
+    title = html.escape(first[2:].strip())
+    eng = src.parent.name == "configurational-force" and src.stem == "index"
+    lang = "en" if eng else "zh-CN"
+    link, note = "", "界面力学研究笔记"
+    if src.parent.name == "configurational-force":
+        note = "Interface mechanics  /  Technical note 01" if eng else "界面力学　/　技术讨论 01"
+        link = '<a href="zh.html" lang="zh-CN">中文版</a>' if eng else '<a href="index.html">English</a>'
+    elif src.parent.name == "moving-planar-layer":
+        note = "界面力学　/　数值研究 02"
+    else:
+        note = "界面力学　/　匹配渐近展开 03"
+    proc = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5",
+                           "--mathml", "--wrap=none", "--fail-if-warnings"],
+                          input=rest, capture_output=True, encoding="utf-8")
+    if proc.returncode:
+        raise ValueError(proc.stderr)
+    body = proc.stdout
+    headings = re.findall(r'<h2 [^>]*>(.*?)</h2>', body)
+    assert headings and all("<math" not in h for h in headings)
+    toc = []
+    for i, heading in enumerate(headings,1):
+        body = re.sub(r'<h2 [^>]*>'+re.escape(heading)+r'</h2>',
+                      lambda m:f'<h2 id="s{i}">{heading}</h2>', body, count=1)
+        title2 = re.sub(r'^\d+[.、\s　]+','',heading)
+        toc.append(f'<a href="#s{i}"><b>{i:02}</b>{title2}</a>')
+    body=body.replace('<h2 id="s1">','<nav>'+''.join(toc)+'</nav><h2 id="s1">',1)
+    body=body.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>')
+    body=re.sub(r'(<math [^>]*display="block".*?</math>)',r'<div class="formula">\1</div>',body,flags=re.S)
+
+    def inline_image(m):
+        path = (src.parent / m[1]).resolve()
+        assert path.parent == src.parent.resolve() and path.suffix == ".svg"
+        data = path.read_bytes()
+        assert b"<script" not in data
+        return 'src="data:image/svg+xml;base64,' + base64.b64encode(data).decode() + '"'
+    body=re.sub(r'src="([^"]+\.svg)"',inline_image,body)
+    maths=re.findall(r'<math .*?</math>',body,flags=re.S)
+    for formula in maths:
+        ET.fromstring(formula)
+    assert 'merror' not in body and '<script' not in body
+    leftovers = re.sub(r'<math .*?</math>', '',body,flags=re.S)
+    assert '$' not in leftovers
+    top='Back to top ↑' if eng else '返回页首 ↑'
+    foot='Independent calculation · Discussion draft' if eng else '独立推导与计算　·　讨论稿'
+    out=f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><style>{CSS}</style></head><body>
+<main id="top"><header><div class="meta"><span>{note}</span>{link}</div><h1>{title}</h1></header>
+{body}
+<footer><span>{foot}</span><a href="#top">{top}</a></footer></main></body></html>
+"""
+    dest = src.with_suffix(".html")
+    dest.write_text(out,encoding="utf-8",newline="\n")
+    print(dest.name,len(maths),"MathML elements,",out.count('class="formula"'),"displays,",
+          out.count('data:image/svg'),"inline SVGs")
+
+
+if __name__ == "__main__":
+    for file in sys.argv[1:] or NOTES:
+        render(ROOT / file)
