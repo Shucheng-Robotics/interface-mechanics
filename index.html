@@ -1,25 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interface mechanics · Research notes</title><link rel="stylesheet" href="style.css"></head>
-<body><main id="top"><header><div class="meta"><span>Research notes　/　界面力学</span><a href="https://github.com/Shucheng-Robotics/interface-mechanics">GitHub</a></div><h1>Interface mechanics</h1></header>
-<p lang="zh-CN"><a href="design/">最新研究 · 界面耗散的最优实验设计 →</a></p>
-<p>Independent derivations, literature comparisons and reproducible calculations on interface mechanics.</p>
-<h2>01　Configurational force in a moving interphase</h2><p>How should the driving force behave when a curved layer is placed in a uniformly stressed solid? A discussion of Appendix A.4 and Eqs. (91)–(97) in <a href="https://doi.org/10.1016/j.jmps.2026.106887">Wu, Wang &amp; Li, JMPS 219, 106887</a>.</p><p><a href="configurational-force/">English note →</a>　<a href="configurational-force/zh.html" lang="zh-CN">中文推导 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/configurational-force">Symbolic checks</a></p>
-<section lang="zh-CN"><h2>02　移动平层的扩散阻力和力速关系</h2><p>从一维组分输运求出三个厚度积分，计算渗透率、耦合强度和扩散阻力。再用外部平移的参考浓度场，比较低速近似与精确反演的速度。</p><p><a href="moving-planar-layer/">理论与图表 →</a>　<a href="moving-planar-layer/calculator.html">交互计算器 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/moving-planar-layer">程序与数据</a></p>
-<a href="moving-planar-layer/calculator.html"><img src="moving-planar-layer/force-speed.svg" alt="比较精确力速曲线与低速近似"></a></section><section lang="zh-CN"><h2>03　从式（61）到锐界面极限</h2>
-<p>哪些厚度标度能保留有限面能、取向剪切和界面耗散？对照微力可解性和三维构型应力平衡，列出额外的本构假设。</p><p><a href="sharp-limit/">匹配渐近推导 →</a>　<a href="sharp-limit/check_limit.py">检验脚本</a></p>
-<h2>04　界面迁移率与溶质拖曳</h2>
-<p>比较阻力相加的文献先例，分析宏观测量如何区分内部结构，提出受控加载和通量检验。</p>
-<p><a href="mobility-review/">文献核查与研究问题 →</a>　<a href="mobility-review/references.bib">BibTeX</a>　<a href="mobility-review/references.csv">文献表</a></p>
-<a href="mobility-review/"><img src="mobility-review/drag-spectrum.png" alt="单峰与双峰浓度的速度依赖拖曳"></a></section>
-<section lang="zh-CN"><h2>05　力速曲线和溶质通量能辨识哪些界面耗散机制？</h2>
-<p>两条浓度曲线可以产生完全相同的力速响应。加入独立通量测量，能恢复哪些信息？从严格双解到带噪反演，比较积分阻力与局部峰形的可信度。</p>
-<p><a href="identifiability/">理论与完整证明 →</a>　<a href="identifiability/index.html#s6">带噪算例 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/identifiability">代码与数据</a></p>
-<a href="identifiability/"><img src="identifiability/reconstruction.png" alt="平滑浓度层与尖锐双峰的联合反演对比"></a></section>
-<section lang="zh-CN"><h2>06　同一组力与通量数据，能把界面耗散分得多准？</h2>
-<p>连续观测时，结构阻力与扩散阻力的最坏误差同阶。固定为 24 个速度后，哪些歧义仍然存在？</p>
-<p><a href="stability/">推导与反例 →</a>　<a href="stability/#s7">有限样本误差 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/stability">程序与数据</a></p>
-<a href="stability/"><img src="stability/finite.png" alt="24 个测点的误差界与高斯噪声实验"></a></section>
-<section lang="zh-CN"><h2>07　24 次实验怎样分配，才能分清两种界面阻力？</h2>
-<p>在相同噪声和预算下比较中速、高速的重复测量与原来的 24 个不同测点，并给出通量测量受限时的配置。</p>
-<p><a href="design/">推导与设计 →</a>　<a href="design/index.html#s7">模拟验证 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/design">代码和估计权重</a></p></section>
-<footer><span>Independent calculations · Discussion drafts</span></footer></main></body></html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面迁移中结构阻力与扩散阻力的辨识</title>
+<meta name="description" content="从移动界面功率平衡、可识别性与稳定性，到 24 次力与溶质通量实验的速度选择。">
+<link rel="stylesheet" href="style.css">
+<style>
+.start{display:inline-block;background:#00675e;color:white;padding:.63em 1.12em;border-radius:5px;text-decoration:none;font-weight:600}
+.start:hover{background:#144458;color:white}
+.hint{color:#51697c;font-size:.92em}
+ol.archive{list-style:none;padding:0;margin:1em auto}
+.archive li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:.65em;padding:.83em 0;border-top:1px solid #dce6e9;margin:0;align-items:baseline}
+.archive b{color:#00675e;font-family:Georgia,serif}
+.archive small{display:block;color:#526677;margin-top:.22em}
+.archive a{font-weight:600;text-decoration-thickness:1px}
+.archive li>a{font-size:.86em;font-weight:400}
+@media(max-width:645px){.archive li{grid-template-columns:1.5em minmax(0,1fr)}.archive li>a{grid-column:2}}
+</style></head>
+<body><main id="top">
+<header><div class="meta"><span>界面力学　/　Interface mechanics</span><a href="https://github.com/Shucheng-Robotics/interface-mechanics">GitHub</a></div>
+<h1>界面迁移中结构阻力与扩散阻力的辨识</h1></header>
+<p>两道界面在最高速度下给出相同的驱动力和溶质通量，零速扩散阻力却相差约 21%。如果只有 24 次测量机会，该在哪些速度测，才能分清结构重排和溶质扩散各自造成的阻力？</p>
+<p><a class="start" href="study/">阅读研究全文 →</a>　<a href="study/#s6">查看结果与适用范围</a></p>
+<a href="study/#s5"><img src="study/comparison.png" alt="相同的 24 次实验，改用中速和高速两档后，合成数据上的两种阻力估计误差都降低"></a>
+<p class="hint">在 0.5% 独立高斯量程噪声下，两档配置使八种合成剖面的联合均方根误差下降 20.5%。速度和误差均为无量纲量。结论依赖模型与先验，尚无材料实测验证。</p>
+<h2>推导与数据</h2>
+<p>正文讲述同一个辨识问题。以下七份技术材料分别给出模型依据、证明与计算细节。</p>
+<ol class="archive">
+<li><b>01</b><div><a href="configurational-force/zh.html">构型驱动力的功率检验</a><small>复算 Wu、Wang 与 Li 的有限厚度层，检查同质曲面上的残差。</small></div><a href="configurational-force/" lang="en">English note</a></li>
+<li><b>02</b><div><a href="moving-planar-layer/">移动平层中的扩散阻力</a><small>由守恒和扩散定律导出加权方差，核对功率与迁移速度。</small></div><a href="moving-planar-layer/calculator.html">交互计算器</a></li>
+<li><b>03</b><div><a href="sharp-limit/">锐界面极限的适用条件</a><small>明确保留有限面能、结构阻力及输运阻力需要的标度。</small></div><a href="sharp-limit/#s8">扩散标度</a></li>
+<li><b>04</b><div><a href="mobility-review/">界面迁移率与溶质拖曳的研究先例</a><small>对照已有阻力分解，界定本研究的目标。</small></div><a href="mobility-review/references.bib">BibTeX</a></li>
+<li><b>05</b><div><a href="identifiability/">力与通量的可识别性</a><small>解释为何完整曲线能确定阻力，却可能遗漏剖面信息。</small></div><a href="identifiability/#s4">双解反例</a></li>
+<li><b>06</b><div><a href="stability/">四种目标的稳定性上下界</a><small>比较连续观测与有限测点，分清理论极限与实际误差。</small></div><a href="stability/#s7">误差核验</a></li>
+<li><b>07</b><div><a href="design/">24 次实验的速度与通量布点</a><small>给出有限预算下的推荐方案、误差保证和带噪验证。</small></div><a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/design">程序与数据</a></li>
+</ol>
+<footer><span>理论与合成数据研究　·　讨论稿</span><a href="#top">返回页首 ↑</a></footer>
+</main></body></html>

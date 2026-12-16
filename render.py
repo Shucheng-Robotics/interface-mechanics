@@ -12,7 +12,7 @@ CSS = (ROOT / "style.css").read_text(encoding="utf-8-sig")
 NOTES = ["configurational-force/index.md", "configurational-force/zh.md",
          "moving-planar-layer/index.md", "sharp-limit/index.md",
          "mobility-review/index.md", "identifiability/index.md", "stability/index.md",
-         "design/index.md"]
+         "design/index.md", "study/index.md"]
 
 
 def render(src):
@@ -23,7 +23,10 @@ def render(src):
     eng = src.parent.name == "configurational-force" and src.stem == "index"
     lang = "en" if eng else "zh-CN"
     link, note = "", "界面力学研究笔记"
-    if src.parent.name == "configurational-force":
+    if src.parent.name == "study":
+        note = "界面力学　/　课题总稿"
+        link = '<a href="https://github.com/Shucheng-Robotics/interface-mechanics">推导与数据</a>'
+    elif src.parent.name == "configurational-force":
         note = "Interface mechanics  /  Technical note 01" if eng else "界面力学　/　技术讨论 01"
         link = '<a href="zh.html" lang="zh-CN">中文版</a>' if eng else '<a href="index.html">English</a>'
     elif src.parent.name == "moving-planar-layer":
