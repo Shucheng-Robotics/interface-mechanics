@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+\newif\ifzh\zhfalse
+\def\langcode{en}
+\input{layout}
+\begin{document}
+
+\opening{What does solute flux reveal about structural and diffusional resistance at a moving interface?}
+{Interface kinetics\\Solute drag\\Configurational force\\Identifiability\\Conditional stability\\Experimental design}
+{A low mobility can reflect slow structural rearrangement or the cost of redistributing solute. Can these contributions be separated without resolving the concentration field, and what does measuring solute flux add to the force--velocity curve? For an open translating layer with equal end potentials, we derive the reaction force and the relative flux from a single equilibrium profile. An exact force curve determines both resistances but loses profile phase. With fixed end values, mean and slope bounds, we obtain matching stability bounds on a continuous velocity interval. For uniform data tolerance $\epsilon$ and $K=\log(1/\epsilon)/\log\log(1/\epsilon)$, the sharp orders are $\epsilon K$ for total resistance and $K^{-4}$ for either component, with or without flux. Adding flux restores profile uniqueness with $L^2$ modulus of order $K^{-1}$. Its benefit for resistance estimation is quantitative at finite precision. In a 24-run benchmark with independent Gaussian errors of 0.5\% of fixed reference scales, simultaneous flux readings reduce worst-case joint root-mean-square error by at least 9.10\% relative to the best affine force-only estimator at the same speeds. An exact ambiguity of the selected two-speed design explains why, at sufficiently low noise, sampling more distinct speeds becomes preferable.}
+
+\section{Introduction}
+
+What can a measured mobility tell us about where a moving phase boundary dissipates energy? Structural rearrangement and solute redistribution both impede motion. The low-speed slope of the driving force measures their sum. Even at a high prescribed speed, a second observation may fail to distinguish the mechanisms. We exhibit two interfaces whose forces and through-fluxes agree at both signs of the highest accessible speed, although their zero-speed diffusional resistances differ by 20.7\%. The distinction matters when extrapolating the response to a different driving force.
+
+Classical theories of impurity drag relate boundary motion to segregation and diffusion \citep{Cahn,LS}. Configurational work and atomic transport enter a common thermomechanical framework for coherent phase transitions \citep{FG}. Contributions from a nonconserved order parameter and a conserved composition already occur in the resistance derived by \citet{CN}. The reduction of phase-field kinetics to interfacial Onsager coefficients clarifies the role of cross coupling, flux constraints and the convention for subtracting bulk dissipation \citep{BB12,BB13}. The relation between solidification kinetics and a moving equilibrium concentration is especially close to the present setting. \citet{KBS11,KBS13} coupled a translating profile to diffusion through a quadratic energy and a force conjugate to interface position. We use this mechanical construction on a finite interval. Two exchanging faces at equal potential select an unknown through-flux that can be observed at a boundary.
+
+The inverse problem is to separate two contributions to a measured resistance when the equilibrium profile between these faces is unknown. Evidence from complementary measurements is relevant here. For example, \citet{Benrabah} combined growth kinetics and segregation measurements to constrain solute drag parameters in steels. Our second observable is the signed solute flux relative to the translating layer. We ask what can be inferred without assuming a parametric profile.
+
+The mathematical difficulty depends on the target. The flux samples a finite Laplace transform with rapidly decaying spectral values \citep{BK}. The force depends on a quadratic functional of the same profile. Recovering a quadratic functional can have a different accuracy limit from recovering the field \citep{BM}. The modulus of continuity provides a way to compare these targets \citep{Donoho}. In our case an adverse change in the partition of dissipation must remain compatible with both observations and with the same physical bounds on the profile.
+
+We first characterise the information retained by each channel. We then compare sharp stability bounds with and without flux. Finally, we derive an allocation rule for paired measurements that accounts for the bias from unresolved modes. We use sensitivity bounds from optimal design and the bias--variance perspective of robust design \citep{Kiefer,SP,Somogyi,Wiens}. By holding the speeds fixed when adding flux, and the channels fixed when changing speeds, we separate the two sources of improvement.
+
+\input{mechanics-en}
+
+\section{Identifiability and the cost of resolving the profile}
+\subsection{Exact data and an ambiguity at high speed}
+On a set of distinct nonzero velocities with a finite accumulation point, exact force data determine $\beta$ and all $|g_k|$ for $k\ge1$. The phases and mean of $g$ are absent from (\ref{eq:force}). Exact flux data on such a set determine $g$ almost everywhere in the resistance coordinate. It follows that force measurements alone suffice in principle to recover the two resistances from a complete curve. The advantage of the flux is its independent sensitivity to the profile at finite precision. Appendix~\ref{app:unique} proves both assertions and constructs distinct monotone models giving identical force and flux at \emph{any} fixed finite set of velocities.
+
+For a quantitative comparison we fix a common admissible class $\mathcal A$. The endpoints, mean and slope bounds are treated as known information throughout:
+\begin{equation}\label{eq:class}
+\begin{aligned}
+ &0.003\le\beta\le0.009,\qquad g(s)=\ell(s)+h(s),\qquad
+ \ell(s)=0.4+ds,\quad d=0.1,\\
+ &h\in W^{1,\infty}(0,1),\qquad h(0)=h(1)=\bar h=0,\qquad
+ \|h'\|_\infty\le a=0.05 .
+\end{aligned}
+\end{equation}
+In particular, $0.05\le g'\le0.15$ almost everywhere. The bound $a$ is distinct from the chemical modulus. These choices specify a dimensionless benchmark and are not a material calibration.
+
+The class also constrains loading. Since $b_0\le d^2/4$ and $(1-z)/(1+z)^2\ge-1/8$ for $z\ge0$, differentiating \eqref{eq:force} gives
+\[
+ F'(p)\ge\beta-b_0/8\ge0.003-0.1^2/32=0.0026875>0 .
+\]
+A fixed net force therefore selects only one steady speed. Sampling a range of speeds requires the actuator force to vary from run to run.
+
+Consider $P=22$, $w=2\pi$, $\lambda=r_1(P)/r_2(P)$ and $A=a/[w(1+4\lambda)]$. At $\beta=0.006$ set
+\begin{equation}\label{eq:pair}
+ g_\pm(s)=\ell(s)\pm A[\sin(ws)-2\lambda\sin(2ws)] .
+\end{equation}
+The slope constraint holds by the triangle inequality. The two quadratic contributions of the perturbations agree. Only the cross terms with the ramp survive in the resistance difference. With $\Delta$ denoting the plus model minus the minus model,
+\begin{equation}\label{eq:gaps}
+ \Delta b_g(p)=-\frac{4dA}{w}[r_1(p)-\lambda r_2(p)],\quad
+ \Delta F=p\Delta b_g,\qquad \Delta J=-\frac{p^2}{2d}\Delta b_g .
+\end{equation}
+Both channels coincide at $\pm P$. Yet the respective $b_0$ are 0.00076322 and 0.00092102. Under any common additive noise law, the distributions of all data taken at these two velocities are identical. At least one of the two root-mean-square errors for $b_0$ must be no smaller than half the gap, or $7.89\times10^{-5}$ to three significant figures. Figure~\ref{fig:pair} illustrates why it can be valuable to replicate at a lower speed.
+
+\paperfig{alias}{Two profiles in the same admissible class. (a) Equilibrium concentration in the resistance coordinate. (b) Absolute differences of the force and flux in units of their respective single-run standard deviations, 0.0009 and 0.04. For this pair the differences vanish at the upper speed and reappear in the interior. The marked interior speed is selected using the whole class.}{fig:pair}
+
+\subsection{What does a second channel change?}
+
+For a pair of models in $\mathcal A$ and a target $Q$, use subscripts $F$ and $F,J$ for the force and the joint observation, respectively. Write $\mathcal O$ for either choice. Define
+\begin{equation}\label{eq:distance}
+\begin{gathered}
+ d_F=\|\Delta F\|_{\infty,[-P,P]}/S_F,\qquad
+ d_{F,J}=\max\{d_F,\|\Delta J\|_{\infty,[-P,P]}/S_J\},\\
+ \Omega_Q^{\mathcal O}(\epsilon)=
+ \sup\{\|\Delta Q\|: (\beta_i,g_i)\in\mathcal A,\ i=1,2,\ d_{\mathcal O}\le\epsilon\}.
+\end{gathered}
+\end{equation}
+The positive noise reference scales are $S_F=0.18$ and $S_J=8$. They fix the units of data error. We assume unsaturated measurements throughout. For example, $g=\ell$ and $\beta=0.009$ give $J(22)\simeq-10.9$, $J(-22)\simeq8.9$ and $F(22)\simeq0.20255$. Hard clipping at either reference scale would change the observation operator. We use absolute error for scalar targets and the $L^2(0,1)$ norm for $g$. For deterministic error of norm at most $\eta$, minimax error lies between $\Omega_Q^{\mathcal O}(2\eta)/2$ and $\Omega_Q^{\mathcal O}(2\eta)$. The midpoint of the data of two admissible models gives the lower bound. Choosing any model consistent with the reading gives the upper bound.
+
+\begin{theorem}\label{thm:rates}
+Let $P>0$ be fixed, $L=\log(1/\epsilon)$ and $K=L/\log L$. On the class \eqref{eq:class}, as $\epsilon\downarrow0$, both choices of $\mathcal O$ satisfy
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+ \Omega_{B_0}^{\mathcal O}&\asymp\epsilon K,&
+ \Omega_\beta^{\mathcal O}&\asymp\Omega_{b_0}^{\mathcal O}\asymp K^{-4},\\
+ \Omega_g^F&\asymp1,&
+ \Omega_g^{F,J}&\asymp K^{-1}.
+\end{aligned}
+\end{equation}
+The multiplicative constants are independent of $\epsilon$. In either observation model $\Omega_\beta^{\mathcal O}/\Omega_{b_0}^{\mathcal O}\to1$.
+\end{theorem}
+
+The proof in Appendix~\ref{app:stability} starts with the total resistance. Multiplication by a known integrating factor converts the force difference into an entire function. Polynomial approximation of degree of order $K$ bounds its derivative at zero with error $O(\epsilon K)$. Conversely, perturbations of high-frequency cosine amplitudes can imitate a nearly constant resistance over the window. A change in $\beta$ offsets this contribution while leaving both force and flux differences below tolerance. The lower bound for this ambiguity also applies when only force is measured.
+
+For an upper bound on the component error, the two signs of the flux give the cross term between $\ell$ and $h$. Removing this term leaves a nonnegative spectrum with bounded derivative energy. A rational filter annihilates the first $m$ modes with residual bias $O(m^{-4})$ and noise gain at most $\exp(C_Pm\log m)$. Choosing $m$ proportional to $K$ with a small constant balances these errors. With force alone, the cross term remains. Appendix~\ref{st:only} squares the Chebyshev factor in the filter and controls the resulting cosine kernel in $L^1$. Pairing this kernel with $h'$ uses the uniform slope bound in \eqref{eq:class}. It gives the same order without requiring a flux reading.
+
+The equality of component orders reflects cancellation in $B_0=\beta+b_0$. Suppressing the channel superscript, we have
+\begin{equation}\label{eq:cancel}
+ |\Omega_{\beta}(\epsilon)-\Omega_{b_0}(\epsilon)|\le\Omega_{B_0}(\epsilon).
+\end{equation}
+The right-hand side is of smaller order than either component. The two contributions to dissipation can thus change in opposite directions even when their sum is tightly constrained.
+
+The role of flux is qualitatively different for the equilibrium profile. Symmetric perturbations can leave the force unchanged at every speed. Exact flux data remove this ambiguity. Perturbations with many vanishing moments nevertheless give exponentially small changes in flux while retaining an $L^2$ separation of order $K^{-1}$. The matching upper bound follows by approximating the profile difference by exponential polynomials.
+
+These results concern uniform errors over an interval. They neither quantify the advantage of flux at a specified noise level nor rank fixed sampling layouts. For these questions we turn to the original readings in a finite experiment.
+
+\section{Allocation of a finite number of experiments}\label{sec:design}
+\subsection{Paired measurements and the unresolved modes}
+Each run at a prescribed signed velocity yields a force reading and, when requested, a simultaneous flux reading. The errors are independent, zero-mean Gaussian variables with standard deviations $\sigma S_F$ and $\sigma S_J$, independent across runs. At each speed magnitude $p_i$ we allocate an even number $n_i$ of force readings and $m_i\le n_i$ flux readings, each split equally between the two signs. The principal experiment has $m_i=n_i$ and $\sum_i n_i=N$. Changing direction entails no extra cost. For a layout $\xi$ and an estimator $\widehat\theta=(\widehat\beta,\widehat b_0)$ we use the worst-case joint root-mean-square error
+\begin{equation}\label{eq:risk}
+ \mathcal R(\xi,\widehat\theta)=
+ \sup_{(\beta,g)\in\mathcal A}\left\{
+ \mathbb E\big[(\widehat\beta-\beta)^2+(\widehat b_0-b_0)^2\big]\right\}^{1/2}.
+\end{equation}
+The two targets have the same units and are weighted equally.
+
+Write $h=\sum_{k\ge1}(c_k\cos\omega_k s+s_k\sin\omega_k s)$, where $s_k$ for $k\ge1$ denotes a sine amplitude. Define $t_k=-2d s_k/\omega_k$ and $e_k=(c_k^2+s_k^2)/2$. The sine amplitudes of $\ell$ are $-2d/\omega_k$. Subtracting its known response from the force and flux gives
+\begin{equation}\label{eq:paired}
+ \begin{aligned}
+ \mathbb E F_o-pb_\ell(p)&=p\left[\beta+\sum_{k\ge1}r_k(p)(t_k+e_k)\right],\\
+ \mathbb E J_e-J_{\ell,e}(p)&=-\frac{p^2}{2d}\sum_{k\ge1}r_k(p)t_k ,
+ \end{aligned}
+\end{equation}
+where $F_o=(\bar F_+-\bar F_-)/2$ and $J_e=(\bar J_++\bar J_-)/2$. Here bars denote means of replicates at a given sign. The flux directly measures the part of the diffusional resistance that is linear in $h$. After its removal the remaining uncertainty in $e_k$ is constrained by $\sum e_k/x_k=\|h'\|_2^2\le a^2$. At large $p$, low frequencies are attenuated in the force response. At small $p$, the two raw signals in (\ref{eq:paired}) decay at least linearly and quadratically, respectively. These competing effects favour measurements at more than one magnitude.
+
+\subsection{A computable risk bound and an integer design}
+Let $U=10^{-4}$ be the resistance unit for computation. Divide the two residuals in (\ref{eq:paired}) by $\sigma_*S_F$ and $\sigma_*S_J$, respectively, with $\sigma_*=0.005$, and denote the resulting vector by $X_i$. We estimate $(\beta,b_0-d^2/12)^{\mathsf T}/U$ by $c+\sum_i W_i X_i$ with $2\times2$ weights $W_i$. We impose exact reproduction of an additive structural resistance. In Appendix~\ref{app:design} the slope constraint is relaxed to independent bounds on the linear and quadratic spectral coefficients. The range of the residual bias in each target is then an interval. Choosing its midpoint for the intercept, and denoting its half-width by $B_j$, yields
+\begin{equation}\label{eq:upper}
+ \mathcal R^2\le\mathcal U^2
+ =U^2\left[\sum_{j=1}^2B_j^2+
+ \left(\frac{\sigma}{\sigma_*}\right)^2
+ \sum_i\left(\frac{\|W_{iF}\|_2^2}{n_i}+
+ \frac{\|W_{iJ}\|_2^2}{m_i}\right)\right].
+\end{equation}
+$W_{iF},W_{iJ}$ denote columns. An unmeasured channel has zero weight and its term is omitted. The two worst biases may be attained by different profiles. The quantity $\mathcal U$ therefore bounds the physical risk even when the relaxation is conservative.
+
+For simultaneous measurements, the variance term at fixed weights is minimised over real-valued counts by
+\begin{equation}\label{eq:allocation}
+ n_i=N\,\frac{\|W_i\|_F}{\sum_l\|W_l\|_F}.
+\end{equation}
+This follows from Cauchy--Schwarz applied to $\sum_i\|W_i\|_F$, with the subscript denoting the Frobenius norm. Substitution in (\ref{eq:upper}) leaves a convex problem on a candidate set of speeds. We first solve it on a mesh of step 0.15 from 0.5 to 22, including 22. We refine the interior speed for nearby even counts and recompute the weights. For the principal candidates we use 148 modes, then evaluate the residuals through mode 4096 and bound the infinite remainder.
+
+To determine what rounding and speed selection cost, we compare each feasible upper bound to a dual lower bound valid at \emph{all} continuous speeds. For $N=24$ the number of runs at $|p|\le12$ is even. It must therefore be at least 20 or at most 18. Separate test matrices bound these two classes regardless of the number of distinct speeds in either class. Figure~\ref{fig:cert} shows the two sensitivity functions. The interpolation error between evaluated velocities and the spectral truncation error enter the bounds explicitly. The adjusted speed magnitudes at noise levels 0.1\%, 1\% and 2\% were $(3.5,14.6,22)$, $(5.514,22)$ and $(6.439,22)$ with counts $(18,2,4)$, $(18,6)$ and $(16,8)$, respectively. A second comparison in Appendix~\ref{app:physical} uses profiles in $\mathcal A$ to bound the performance of any affine estimator, including those with biased response to $\beta$.
+
+\paperfig{certificate}{Design bounds. (a) Dual sensitivities for the two count classes. The partition at 12 is used in the proof and imposes no sampling location. (b) Joint upper bounds for the reference design and allocations adjusted at each noise level. The adjusted case at 0.5\% uses 20 interior and four high-speed runs.}{fig:cert}
+
+\section{Numerical verification}\label{sec:results}
+\subsection{Verification of the stability constructions}
+We first checked the cancellations in the three lower-bound constructions of Appendix~\ref{app:stability}. On $[-22,22]$ the force and flux differences were bounded over the entire interval using the analytic expressions in that appendix. The partial fractions and direct Fourier sums were independently compared at positive speeds 0.5, 11 and 22 for the resistance constructions. For example, at $\epsilon=10^{-40}$, orders 10, 11 and 92 for the total, the components and the profile gave admissible separations $1.55\times10^{-41}$, $1.23\times10^{-13}$ and $2.52\times10^{-4}$, respectively. The component pair uses $\kappa=3\times10^{-5}$ and has $\Delta B_0=0$. These are different pairs at a common tolerance. We used 230 to 950 decimal digits for the cancellation checks at eight tolerances down to $10^{-400}$. These numerical tests check the constructions at extreme precision. The finite experiments below use the stated instrument noise instead.
+
+Starting from orders $(8,3,6)$ for the total, components and profile, we increased each order until its analytical remainder met the tolerance, retaining even orders for the profile. These choices test feasibility at each tolerance and differ from the asymptotic prescriptions in the proof. For the force-only filter of Appendix~\ref{st:only}, we also checked the partial fractions at $m=4,8,16$ and the scaled squared differences at $m=4,8,16,32,64$. These finite checks test the constructions.
+
+\subsection{Reference experiment and physical error guarantees}
+The reference layout takes one run in each direction at the magnitudes
+\[
+ 0.5,\ 1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 10,\ 13,\ 16,\ 19,\ 22 .
+\]
+The noise level $\sigma=0.005$ corresponds to standard deviations 0.0009 and 0.04 in the two raw channels. We re-optimise the estimator for each layout with the same slope bound and loss. Table~\ref{tab:bounds} compares the resulting bounds. At the upper speed the coefficient $r_1$ is only 0.0754, compared with 0.629 at 4.827. Measurements at the upper end strongly constrain $\beta$ but provide little leverage on the low-frequency part of $b_0$.
+
+\begin{table}[tbp]\centering\small
+\caption{Upper bounds on root-mean-square errors in units of $10^{-5}$ at $\sigma=0.005$. Counts include both signs. The last column bounds the joint risk. Entries are rounded to the nearest displayed digit.}\label{tab:bounds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Design & Magnitude $\times$ runs & $\beta$ & $b_0$ & $\mathcal U$\\ \midrule
+Reference & 12 magnitudes $\times\,2$ &1.941&9.877&10.066\\
+$20+4$ & $4.708\times20,\ 22\times4$&2.170&7.310&7.626\\
+$18+6$ & $4.827\times18,\ 22\times6$&1.793&7.437&7.650\\
+Upper speed only & $22\times24$&0.932&25.982&25.999\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The $20+4$ design gives the smallest computed $\mathcal U$. The corresponding upper and lower bounds on the optimum of the relaxed criterion differ by less than 0.001\% in relative terms. This comparison concerns a paired integer layout and the enlarged spectral class. The $18+6$ layout raises $\mathcal U$ by only 0.31\% while reducing both component bounds relative to the reference. We select the latter when the accuracy of both resistances matters.
+
+For the physical class, the lower bound on the reference layout and the feasible error of the selected design satisfy
+\begin{equation}\label{eq:gain}
+ \inf_{\widehat\theta\ {\mathrm{affine}}}\mathcal R(\xi_{\rm ref},\widehat\theta)
+ \ge 9.050\times10^{-5},\qquad
+ \mathcal R(\xi_{18+6},\widehat\theta_{18+6})\le7.650\times10^{-5}.
+\end{equation}
+
+The two bounds use different arguments. The reference lower bound follows by projecting affine estimation errors onto sign changes of admissible profiles in Appendix~\ref{app:physical}. The second is a feasible upper bound with the spectral tail included. We evaluated both expressions independently using 26-digit interval arithmetic, including the residual response of the stored decimal weights to an additive shift in $\beta$. In units of $10^{-5}$ the two bounds are approximately $9.05099926$ and $7.64955479$. Thus the worst-case joint error falls by at least 15.4\% relative to the best affine estimator on the reference layout. The feasible bound is also below the half-gap in \eqref{eq:pair} for any estimator using only the upper speed.
+
+There is a separate reason for choosing $18+6$. With the two published sets of weights fixed, the component noise standard deviations on the reference layout are $1.90017$ and $8.57146$ in units of $10^{-5}$. They are lower bounds on the component errors at \emph{each} profile because squared bias is nonnegative. Comparing with the unrounded upper bounds in Table~\ref{tab:bounds} gives pointwise reductions of at least 5.65\% for $\beta$, 13.24\% for $b_0$ and 12.87\% jointly. This comparison fixes both estimators, whereas \eqref{eq:gain} allows the reference estimator to vary.
+
+\subsection{Independent generation of the force and flux}
+For every profile we solve (\ref{eq:ode}) as a two-point boundary-value problem with the constant $J$ unknown, using collocation with relative tolerance $10^{-9}$. We evaluate $F=p\beta+p^{-1}\int_0^1(J+pC)^2ds$ by composite Simpson quadrature on 4097 nodes. The check $|J+p\int C\,ds|<10^{-9}$ is applied separately. The data generator does not use the truncated design operator.
+
+All eight profiles have $\beta=0.006$. Write $S_k=\sin(2\pi ks)$, $C_k^*=\cos(2\pi ks)$ and $A_m=a/(2\pi)$. In addition to the two profiles in (\ref{eq:pair}), the perturbations of $\ell$ are
+\begin{equation}\label{eq:profiles}
+ \begin{gathered}
+ 0,\quad \pm A_m S_1,\quad (A_m/3) S_3,\quad 0.0026(C_1^*-C_2^*),\\
+ 0.001(C_1^*-C_2^*)+0.002 S_1-0.0009 S_2+0.00025 S_3 .
+ \end{gathered}
+\end{equation}
+The data include both reflection symmetries and mixed modes. The slopes satisfy (\ref{eq:class}). For each profile and design we generate 30,000 independent 24-run experiments, using seed 170126. We average the squared errors with equal weights over the profiles before taking square roots.
+
+We also computed the force independently from the virtual translation in \eqref{eq:reaction}. For $p>0$ integrate from $s_b=0$, and for $p<0$ from $s_b=1$. With $Y_g$ evaluated by quadrature,
+\[
+ u(s)=-p\int_{s_b}^s e^{-p(s-t)}[g(t)-Y_g(p)]\,dt,\qquad
+ F_{\rm reac}=\beta p+\int_0^1 u(s)g'(s)\,ds .
+\]
+This choice of endpoint avoids exponential growth in the kernel. We used 32, 64 and 128 Gauss--Legendre points in each integral. At each resolution the eight profiles and both signs of 17 speed magnitudes in the archived designs gave 272 states. Across these checks the maximum discrepancy of the reaction with the dissipation formula was below $9\times10^{-16}$. The corresponding differences from the closed spectral expressions were below $10^{-15}$ for force and $1.1\times10^{-14}$ for flux. These tests concern the consistency of the model and its implementation.
+
+For each profile the analytical squared error is $\|b\|^2+\operatorname{tr}\Sigma$, where $b$ and $\Sigma$ are the bias and the noise covariance of the affine estimate. Under Gaussian errors, the variance of the squared error is $2\operatorname{tr}(\Sigma^2)+4b^{\mathsf T}\Sigma b$. We average the mean squared errors over the eight profiles and propagate the variance of the simulated mean through the square root to first order.
+
+\begin{table}[tbp]\centering\small
+\caption{Root-mean-square errors on eight profiles ($10^{-5}$). The component errors are analytical. The last two columns give the simulated joint error and its Monte Carlo standard error.}\label{tab:mc}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Layout & $\beta$ & $b_0$ & Joint, exact & Joint, simulated & Std. error\\\midrule
+Reference&1.9160&8.7180&8.9261&8.9187&0.0123\\
+$20+4$&2.1547&6.7566&7.0918&7.0951&0.0095\\
+$18+6$&1.7775&6.8541&7.0809&7.0916&0.0097\\
+Upper speed only&0.9113&8.3091&8.3589&8.3638&0.0045\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With both channels available, changing the reference layout to $18+6$ reduces the analytical joint error on the eight profiles from $8.9261$ to $7.0809$ in units of $10^{-5}$, a reduction of 20.67\% (Table~\ref{tab:mc}). The simulated reduction is 20.5\%, with an approximate 95\% Monte Carlo half-width of 0.30 percentage points. This reflects simulation variability conditional on the eight profiles. The two candidate simulated errors differ by $0.00354\times10^{-5}$, less than the standard error of their difference, $0.01352\times10^{-5}$. The choice of $18+6$ rests on the component bounds.
+
+The eight smooth perturbations contain only the first three harmonics. To test the effect of a long spectral tail, we also evaluated the six piecewise linear profiles $\ell\pm h_r$ in Appendix~\ref{app:physical} at $r=0,0.03965,0.05276739$ with $\beta=0.006$. Here $|h'_r|=a$ almost everywhere. We used \eqref{des:witness} for the linear contribution. The sine coefficients of $h_r$ are $8a[\sin(\omega_k(r+1/4))-\sin(\omega_k r)]/\omega_k^2$. Beyond mode $K'=65536$ the quadratic tail is bounded by $128a^2/[3(2\pi)^4(K')^3]<2.5\times10^{-19}$. We checked the sums using the closed kernel $K_p$ at 50-digit precision. The largest analytical joint errors over these six profiles were $9.40957$ for the reference and $7.26575$ for $18+6$, both in units of $10^{-5}$ and attained at $\ell+h_{0.05276739}$. These are finite-family maxima.
+
+\subsection{The contribution of the flux observation}
+
+To isolate the value of flux, we kept each force layout fixed and fitted the weights with and without the second channel. All four fits used 148 modes, followed by the tail evaluation in Appendix~\ref{app:design}. The reference fit in Table~\ref{tab:mc} used 104 modes. At the displayed precision its joint error is unchanged. Table~\ref{tab:abl} and Fig.~\ref{fig:compare} show that adding flux reduces the analytical joint error by 23.34\% at the reference speeds and 15.57\% on the selected layout.
+\begin{table}[tbp]\centering\small
+\caption{Effect of adding flux at fixed speeds. All layouts use 24 force readings. Errors in $10^{-5}$ are analytical averages over eight profiles, with a joint risk bound over the admissible class in the final column.}\label{tab:abl}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Layout & Flux readings & $\beta$ & $b_0$ & Joint, exact & Joint bound\\\midrule
+Reference&0&2.7360&11.3184&11.6444&12.6319\\
+Reference&24&1.9160&8.7180&8.9261&10.0662\\
+$18+6$&0&2.0672&8.1279&8.3867&9.2055\\
+$18+6$&24&1.7775&6.8541&7.0809&7.6496\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paperfig{comparison}{Separating changes in sampling from changes in the observations. (a) Each symbol denotes two runs at opposite velocities. (b) Analytical joint root-mean-square errors over eight profiles at fixed layouts with force only and with both channels. All four cases use 24 force measurements.}{fig:compare}
+
+A comparison of two upper bounds alone cannot establish an improvement in worst-case risk. A lower bound using only four admissible models gives a stronger statement.
+
+\begin{proposition}\label{prop:flux}
+Let $N=24$, $|p|\le22$ and $\sigma=0.005$ under \eqref{eq:class} and \eqref{eq:risk}. If concurrent flux readings have no additional cost, the $18+6$ joint estimator reduces worst-case joint root-mean-square error by at least 9.10\% relative to the best force-only affine estimator on the same layout. The reduction is at least 8.66\% even if the force-only estimator can use any 24 velocities fixed in advance.
+\end{proposition}
+
+\begin{proof}
+Take independent equiprobable choices of $\beta=0.006\pm0.003$ and $g=\ell\pm h_0$. Projection onto the two signs removes the common quadratic term from the force and target. For the selected speeds the resulting lower bound on force-only affine risk is $8.41627\times10^{-5}$ by \eqref{des:fixed}. Allowing all fixed speeds gives a lower bound of $8.376\times10^{-5}$ by \eqref{des:all}. Compare each with the feasible upper bound $7.650\times10^{-5}$ in \eqref{eq:gain}. Details and the interpolation bound are in Appendix~\ref{des:only}.
+\end{proof}
+The lower bounds allow a biased response to $\beta$. The proposition makes no comparison with adaptive designs or nonlinear estimators.
+
+\subsection{Dependence on the available flux readings}
+The cost of a flux reading may limit the number of simultaneous observations. For a budget of 24 force and eight flux readings, one feasible layout uses 14 force-only runs at 4.25, six simultaneous runs at 5.05 and four runs at 22, two of them simultaneous. Each group is balanced in sign. The joint upper bound is $8.094\times10^{-5}$. On the reference layout we screened all 495 choices of four paired flux locations with 32 modes, then evaluated the selected set $6,8,10,22$ with the spectral remainder included. Its bound is $10.411\times10^{-5}$. The joint simulated errors for the two layouts are $7.642$ and $9.349$ in units of $10^{-5}$, respectively. In each case a flux observation is made during an existing run.
+
+\subsection{When is replication inferior to sampling more speeds?}
+
+Replication reduces independent noise but cannot separate two profiles giving identical observations at the sampled velocities. Appendix~\ref{app:reversal} constructs such a pair for the selected layout using sine modes 1, 2 and 4. Their force and flux agree at $\pm4.827$ and $\pm22$, yet $|\Delta b_0|\simeq1.11292\times10^{-5}$. Thus even a nonlinear estimator on these four signed velocities has worst-case joint error at least $5.56459\times10^{-6}$, regardless of replication.
+
+Keep the two layouts and both channels fixed and reduce $\sigma$ to $10^{-5}$ (0.001\%). Using six of the twelve reference magnitudes, a two-point estimate of the initial slope and a filter cancelling three modes yield a joint upper bound below $4.862\times10^{-6}$. By \eqref{rev:gap} and \eqref{rev:upper}, the reference design now strictly outperforms the fixed $18+6$ design in minimax risk. Figure~\ref{fig:floor} displays the two bounds. Their crossing limits this particular comparison and does not identify the exact optimal switching noise.
+
+\paperfig{low-noise}{Loss of information under replication. (a) Resistance difference for the pair constructed in Appendix~\ref{app:reversal}. The zeros mark the selected speeds. Both raw channels coincide there. (b) An upper bound for one reference estimator and a lower bound for all estimators on the fixed $18+6$ layout. Shading indicates a provable advantage of the reference layout at low noise.}{fig:floor}
+
+\FloatBarrier
+\section{Discussion}
+
+The flux serves two distinct purposes. At the level of exact identification it separates profiles that have identical force spectra. At finite precision the even part of flux directly measures the cross term in \eqref{eq:paired}. This sensitivity can be valuable even though, with a uniform slope bound, adding flux does not change the asymptotic orders of the resistance moduli. Theorem~\ref{thm:rates} describes a continuum of velocities with bounded deterministic error. Proposition~\ref{prop:flux} compares a finite number of noisy measurements at fixed cost. Neither assertion follows from the other.
+
+The benchmark distinguishes where the error originates. At $\sigma=0.005$, reducing the variance by repeating selected runs is effective. At much higher precision an unresolved mode combination, even with this slope bound, can dominate the noise. The low-noise example concerns the same two fixed layouts. It leaves open the ranking of other designs re-optimised for that precision. For the original physical class the lower bound $6.98498\times10^{-5}$ for arbitrary fixed affine designs in Appendix~\ref{app:physical} is still about 9.5\% below the selected upper bound when the gap is normalised by the lower bound. Only the relaxed paired criterion admits the tighter comparison of Appendix~\ref{app:design}.
+
+A force calibration is essential to the mechanical meaning of the decomposition. To see why, allow an unknown signed residual proportional to velocity and take a common $g$ with
+\begin{equation}\label{eq:calibration}
+ F_{\rm obs}=F+\kappa p,\qquad
+ \beta_\pm=0.006\pm4\times10^{-5},\qquad
+ \kappa_\pm=\mp4\times10^{-5}.
+\end{equation}
+The two complete $F_{\rm obs},J$ curves coincide. Although $|\kappa p|\le0.00088$ is below the single-run force standard deviation $0.0009$, the worst-case error of any estimate of $\beta$ is at least $4\times10^{-5}$. The odd residual survives direction reversal. This example changes the noise model and shows why apparatus drag must be characterised independently.
+
+The same care is required for the face flux. An uncertain speed shared by the force calibration and the conversion $j_n^\pm-VC^\pm$ can correlate errors. The estimates assume known $V_*$, end concentrations and absolute face flux calibration. The reconstructed $g$ is a zero-potential profile in the resistance coordinate. Without $s(z)$ it gives no physical thickness. The uniform monotonicity assumption excludes nonmonotone segregation peaks. A velocity-dependent structure, an unknown cross coupling or unequal end potentials would change the observation map. The numerical examples are dimensionless tests of this specified open layer. They provide no material calibration.
+
+\section{Conclusions}
+
+The low-speed slope can be well resolved even when the partition of the dissipated power is poorly constrained. For a translating layer with prescribed equilibrium end values, mean and slope bounds, the two component resistances have matching conditional stability orders between those of the total resistance and the full profile. Force alone retains enough information for the component orders. Flux resolves the phase ambiguity of the profile and reduces finite-experiment uncertainty in its integrated contributions.
+
+At the specified noise level and with independent simultaneous readings, nine pairs at $|p|=4.827$ and three at $|p|=22$ allow an affine estimator to separate the two resistances with a guaranteed gain over both the original joint layout and the best force-only affine design at the same speeds. At low enough noise, the exact ambiguity of these two magnitudes favours sampling additional speeds. The decision to measure flux and the decision to replicate should therefore be assessed separately.
+
+\section*{Data and code availability}
+The \href{https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/manuscripts/v2}{second-edition archive} provides the source, numerical data and validation scripts. The files in \texttt{compute/validation} reproduce the fixed-layout comparisons, interval evaluations, independent reaction calculation and low-noise counterexample. The original benchmark is archived at \href{https://github.com/Shucheng-Robotics/interface-mechanics/tree/c4ad27795b7220c983236e22f88de3a2d4fe90d4}{revision \texttt{c4ad277}}.
+
+\startappendices
+\input{observations-en}
+\input{stability-en}
+\input{design-en}
+\FloatBarrier\clearpage
+\input{references}
+\end{document}

@@ -1,0 +1,79 @@
+\section{开放移动平层的力学模型}\label{sec:power}
+\subsection{加载方式与两端的物质交换}
+
+设平面相界面的位置为 $X(t)$，相对于材料的法向速度为 $V=\dot X$。各量按单位参考面积计算，忽略参考体积的变形。法向从负相指向正相，令 $z=x-X(t)$，取随界面移动的过渡层 $z_-<z<z_+$。在一次试验内，外部装置以给定恒速牵引界面。不同试验间允许改变速度大小和方向，同时保持温度、背景载荷和材料参数不变。记装置施加于过渡层的广义力为 $F$。测得装置所受反力后取反号，并扣除独立标定的装置及体相贡献，即为 $F$。输入功率为 $FV$。本文不另加体相自由能偏置。
+
+两个随动端面分别与储层交换溶质。两端扩散势相等，均取为零。设随动坐标系中的状态已稳定，以 $C$ 表示单位参考体积内的溶质量，$j_n$ 表示相对于材料的法向扩散通量，$\mu$ 表示扩散势。忽略独立的面储存、面内输运和记忆效应。质量守恒与局部扩散定律给出
+\begin{equation}\label{eq:balance}
+ J=j_n-VC,\qquad \partial_z J=0,\qquad
+ d\mu=-j_n\,dR,\quad dR=r(z)\,dz,\quad r(z)>0 .
+\end{equation}
+记 $R_0=\int dR\in(0,\infty)$，令 $s=R_0^{-1}\int_{z_-}^z dR$。下文撇号表示对阻力坐标 $s\in[0,1]$ 求导，上横线表示在此坐标下取平均。由 $\mu'=-R_0(J+VC)$ 积分得
+\begin{equation}\label{eq:endflux}
+ J=-V\bar C,\qquad j_n^\pm=V(C^\pm-\bar C).
+\end{equation}
+测得任一端面上有符号的 $j_n^\pm$ 及该处浓度，结合速度即可求得相对于界面的通量 $J$。若只测两端通量之差，只能得到 $V(C^+-C^-)$。图~\ref{fig:protocol} 给出控制面的选取及两种通量的区别。
+
+\input{protocol}
+
+\subsection{构型功与结构阻力}
+
+规定零势平衡浓度剖面 $g(s)$ 和局部扩散阻力分布随层整体平移，允许溶质相对于二者重新分配。采用随动平衡剖面的自由能描述 \citep{KBS11}，取常数化学模量 $a_{\rm chem}>0$，
+\begin{equation}\label{eq:energy}
+ E_{\rm chem}[C,X]=
+ \int_{X+z_-}^{X+z_+}\frac{a_{\rm chem}}{2}
+ [C(x)-g(s(x-X))]^2\,dx,\qquad
+ \mu=a_{\rm chem}(C-g).
+\end{equation}
+零端势给出 $C^-=g(0)$、$C^+=g(1)$。由于被积函数在两端均为零，保持瞬时 $C(x)$ 不变而对 $X$ 变分时，移动积分限的贡献消失。由 $\partial_Xg=-g'(s)\partial_xs$ 得
+\begin{equation}\label{eq:reaction}
+\begin{aligned}
+ \left.\partial_X E_{\rm chem}\right|_C
+ &=\int_0^1\mu g'\,ds
+ =-\int_0^1 C\mu'\,ds\\
+ &=R_0\int_0^1 C(J+VC)\,ds
+ =R_0 V\int_0^1(C-\bar C)^2\,ds .
+\end{aligned}
+\end{equation}
+分部积分利用了 $[\mu g]=[\mu^2/(2a_{\rm chem})]=0$，其中方括号表示正侧值减负侧值。若沿整个稳态行波求能量对位置的全导数，浓度场也随之移动，便会遗漏上述独立虚位移对应的构型力。
+
+以常数 $\beta>0$ 定义结构耗散势 $\beta V^2/2$，假设局部动力学无交叉项。忽略惯性，广义力平衡与对应的功率恒等式为
+\begin{equation}\label{eq:power}
+ F=\beta V+\left.\partial_X E_{\rm chem}\right|_C,\qquad
+ FV=\beta V^2+\int(J+VC)^2\,dR .
+\end{equation}
+两储层的化学功率项 $-[\mu]J$ 为零。模型中两端体相的巨势密度相等，维持平移所需的功率来自外部装置。当 $V\ne0$ 时，
+\begin{equation}\label{eq:var}
+ F/V=\beta+R_0\int_0^1(C-\bar C)^2\,ds .
+\end{equation}
+这一割线阻力计入控制体内全部耗散。若扣除外推的体相耗散以定义界面超额量，其物理含义及正性可能改变 \citep{BB13}。本文假定积分阻力有限。若层厚为 $\delta$，有界 $r$ 仅给出 $R_0=O(\delta)$。在 $r$ 中保留一项 $\delta^{-1}r_{\rm i}(z/\delta)$，且 $r_{\rm i}$ 的积分有限为正，则薄层可保留有限扩散阻力。有限厚度描述与界面约化的关系见 \citet{Wu}。
+
+在平衡态附近，将二次耗散中的 $C$ 换为 $g$，记 $R_i=\int g^i\,dR$，所得二次型为 $(\beta+R_2)V^2+2R_1VJ+R_0J^2$。由等端势约束消去 $J$，得到零速阻力 $\beta+R_2-R_1^2/R_0$。在 \citet{BB12} 的式（16）至（18）中取局部交叉系数为零并令 $J_B=-J$，亦可得这一结果。在有限速度下，式~\eqref{eq:var} 中的方差取决于重新分配后的 $C$。
+
+\subsection{同一平衡剖面对应的力与通量}
+
+给定浓度尺度 $C_*$，速度、驱动力、通量和阻力的尺度依次为
+\[
+ V_*=\frac{a_{\rm chem}}{R_0},\qquad F_*=a_{\rm chem}C_*^2,\qquad
+ J_*=V_*C_*,\qquad \beta_*=\frac{F_*}{V_*}=R_0C_*^2 .
+\]
+扩散势以 $a_{\rm chem}C_*$ 为尺度。记 $p=V/V_*$，以下沿用 $F,J,C,g,\beta$ 表示无量纲量。零速下 $C=g$。令 $u=C-g$，由式~\eqref{eq:balance} 与 \eqref{eq:energy} 得
+\begin{equation}\label{eq:ode}
+ u'+pu=-J-pg,\qquad u(0)=u(1)=0.
+\end{equation}
+两端条件决定未知积分常数 $J$。乘以 $e^{ps}$ 并积分，得到
+\begin{equation}\label{eq:flux}
+ J(p)=-pY_g(p),\qquad Y_g(p)=\bar C=\frac{\int_0^1e^{ps}g(s)\,ds}{Z(p)},
+ \quad Z(p)=\int_0^1e^{ps}\,ds .
+\end{equation}
+对严格递增的 $g$ 和任意有限速度，均有 $g(0)<Y_g(p)<g(1)$。式~\eqref{eq:endflux} 因而要求界面移动时两个端面的材料通量都非零。两端均不透质的装置无法实现这一加载条件。
+
+记 $\omega_k=2\pi k$，$g_k=\int_0^1g(s)e^{-i\omega_k s}\,ds$，同样定义 $C_k$。对 $u'=-p(C-\bar C)$ 分部积分，得 $C_k=i\omega_k g_k/(p+i\omega_k)$（$k\ne0$）。即使 $g(0)\ne g(1)$，也有 $u(0)=u(1)$，故边界项为零。由 Parseval 恒等式，
+\begin{equation}\label{eq:force}
+ \begin{aligned}
+ F(p)&=pB(p), & B(p)&=\beta+b_g(p),\\
+ b_g(p)&=2\sum_{k\ge1}|g_k|^2 r_k(p),&
+ r_k(p)&=(1+p^2 x_k)^{-1},\qquad x_k=\omega_k^{-2}.
+ \end{aligned}
+\end{equation}
+辨识目标为 $\beta$ 和 $b_0=b_g(0)=\int_0^1(g-\bar g)^2\,ds$。低速力速斜率 $B_0=F'(0)=\beta+b_0$ 是无量纲线性迁移率的倒数。零速处的比值取连续极限，测量误差始终施加在原始力与通量上。

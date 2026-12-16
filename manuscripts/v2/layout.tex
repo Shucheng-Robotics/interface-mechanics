@@ -1,0 +1,110 @@
+% Shared XeLaTeX layout. The two root documents choose their own language.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=24mm,left=26mm,right=26mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\ifzh
+  \IfFontExistsTF{SimSun}
+    {\usepackage[UTF8,scheme=plain,fontset=windows,heading=false]{ctex}}
+    {\usepackage[UTF8,scheme=plain,fontset=fandol,heading=false]{ctex}}
+\fi
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.87]
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{unicode-math}
+\setmathfont{XITSMath-Regular.otf}
+\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\usepackage{caption,placeins,titlesec,fancyhdr,enumitem,xcolor}
+\usepackage[authoryear,round,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{linkblue}{HTML}{125980}
+\definecolor{slate}{HTML}{445967}
+\definecolor{hair}{HTML}{90A2AA}
+\hypersetup{linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={},pdfsubject={Interface mechanics and solute transport}}
+\ifzh
+ \renewcommand{\figurename}{图}\renewcommand{\tablename}{表}
+ \renewcommand{\refname}{参考文献}
+ \newcommand{\appname}{附录}
+ \newcommand{\runtitle}{迁移界面两类阻力的辨识}
+ \newcommand{\draftmark}{第二版}
+ \newtheorem{theorem}{定理}\newtheorem{proposition}{命题}
+ \renewcommand{\proofname}{证明}
+ \setlength{\parindent}{2em}
+ \linespread{1.21}
+\else
+ \renewcommand{\figurename}{Fig.}
+ \newcommand{\appname}{Appendix}
+ \newcommand{\runtitle}{Structural and diffusional resistance at a moving interface}
+ \newcommand{\draftmark}{Revision 2}
+ \newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+ \setlength{\parindent}{1.35em}
+ \linespread{1.08}
+\fi
+\renewcommand{\headrulewidth}{0.25pt}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\runtitle}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}\draftmark}
+\fancyfoot[C]{\small\thepage}
+\pagestyle{fancy}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\ifzh\bfseries\else\itshape\fi\raggedright}{\thesubsection.}{.55em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape\raggedright}{\thesubsubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .55ex minus .3ex}{1.15ex}
+\titlespacing*{\subsection}{0pt}{2.1ex plus .4ex minus .25ex}{.8ex}
+\titlespacing*{\subsubsection}{0pt}{1.55ex}{.5ex}
+\setlist{itemsep=.25em,topsep=.4em,leftmargin=*}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=justified,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.74}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\setlength{\bibsep}{.52em}
+\setlength{\bibhang}{1.2em}
+\setcitestyle{aysep={,},citesep={,}}
+\renewcommand{\bibfont}{\small}
+\newcommand{\dlink}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\paperfig}[3]{%
+\begin{figure}[tbp]
+\centering\includegraphics[width=.98\linewidth]{figures/#1-\langcode.pdf}
+\caption{#2}\label{#3}
+\end{figure}}
+\newcommand{\opening}[3]{%
+\hypersetup{pdftitle={#1}}
+\thispagestyle{first}\noindent
+{\small\sffamily\bfseries\color{slate}\ifzh 界面力学\quad / \quad 理论与数值研究\else INTERFACE MECHANICS\quad / \quad RESEARCH ARTICLE\fi\hfill\draftmark}\par
+\vspace{4pt}\hrule height 1.05pt\vspace{13pt}
+{\raggedright\fontsize{19.3pt}{\ifzh 29pt\else 22.6pt\fi}\selectfont\bfseries #1\par}
+\vspace{13pt}\hrule height .4pt\vspace{9pt}
+\noindent\begin{minipage}[t]{.226\linewidth}
+{\small\sffamily\bfseries\ifzh 关键词\else KEYWORDS\fi\par}
+\vspace{4pt}\hrule height .35pt\vspace{5pt}
+{\raggedright\small #2\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.736\linewidth}
+{\small\sffamily\bfseries\ifzh 摘要\else ABSTRACT\fi\par}
+\vspace{4pt}\hrule height .35pt\vspace{5pt}
+{\small #3\par}
+\end{minipage}\par
+\vspace{9pt}\hrule height .5pt\vspace{4pt}}
+\newcommand{\startappendices}{%
+\FloatBarrier\clearpage\appendix
+\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\appname~\thesection.}{.54em}{}
+\renewcommand{\thesection}{\Alph{section}}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\theHequation}{app.\thesection.\arabic{equation}}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=8500\widowpenalty=8500\displaywidowpenalty=8500

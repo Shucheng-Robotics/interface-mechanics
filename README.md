@@ -1,6 +1,8 @@
 # 界面迁移中结构阻力与扩散阻力的辨识
 
-**双语论文初稿**　[中文 PDF](manuscripts/interface-zh.pdf) · [English PDF](manuscripts/interface-en.pdf) · [LaTeX 源码和编译说明](manuscripts/) · [下载源文件及复现包](https://raw.githubusercontent.com/Shucheng-Robotics/interface-mechanics/main/manuscripts/interface-manuscripts-source.zip)
+**第二版论文**　[中文 PDF](manuscripts/v2/interface-zh.pdf) · [English PDF](manuscripts/v2/interface-en.pdf) · [LaTeX 与修订说明](manuscripts/v2/) · [下载第二版源码及复现包](https://raw.githubusercontent.com/Shucheng-Robotics/interface-mechanics/main/manuscripts/v2/interface-v2-source.zip)
+
+**第一版存档**　[中文 PDF](manuscripts/interface-zh.pdf) · [English PDF](manuscripts/interface-en.pdf) · [LaTeX 源码和编译说明](manuscripts/) · [下载源文件及复现包](https://raw.githubusercontent.com/Shucheng-Robotics/interface-mechanics/main/manuscripts/interface-manuscripts-source.zip)
 
 **有限实验下的界面耗散机制研究** · [阅读完整研究故事](https://shucheng-robotics.github.io/interface-mechanics/study/) · [查看正文源稿](study/index.md) · [实验方案和代码](design/)
 
@@ -8,7 +10,7 @@
 
 [![从最高速同观测反例到中速布点](study/counterexample.png)](https://shucheng-robotics.github.io/interface-mechanics/study/)
 
-在固定斜率先验、已知速度尺度和 0.5% 独立高斯量程噪声下，推荐在无量纲速度 ±4.827 各做 9 次、±22 各做 3 次，同步测量力和相对通量。与原 24 个不同速度比较，8 种合成剖面上的联合均方根误差从 8.919 降至 7.092（单位为 10⁻⁵）。在同一物理先验和仿射估计器范围内，最坏联合误差保证至少改善 15.4%。上述结果尚未经过材料实测验证。
+在固定斜率先验、已知速度尺度和 0.5% 独立高斯噪声（相对于各通道参考尺度）下，推荐在无量纲速度 ±4.827 各做 9 次、±22 各做 3 次，同步测量力和相对通量。与原 24 个不同速度比较，8 种合成剖面上的联合均方根误差从 8.919 降至 7.092（单位为 10⁻⁵）。在同一物理先验和仿射估计器范围内，最坏联合误差保证至少改善 15.4%。上述结果尚未经过材料实测验证。
 
 **核对结果**　[两档方案的逐次示例](design/example_joint18.csv) · [估计权重](design/weights.csv) · [模拟统计](design/simulation.csv) · [物理先验下界](design/affine.csv)
 

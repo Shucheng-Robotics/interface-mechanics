@@ -1,5 +1,7 @@
 # 迁移界面结构阻力与扩散阻力的辨识及实验设计
 
+**第二版**　[中文 PDF](v2/interface-zh.pdf) · [English PDF](v2/interface-en.pdf) · [新版源码、数据与修订记录](v2/)
+
 [中文初稿 · 18 页](interface-zh.pdf) · [English draft · 19 pages](interface-en.pdf) · [下载完整 LaTeX 源码及复现包](https://raw.githubusercontent.com/Shucheng-Robotics/interface-mechanics/main/manuscripts/interface-manuscripts-source.zip)
 
 *Identifying structural and diffusional resistance from force and solute flux at a moving interface*

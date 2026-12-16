@@ -1,0 +1,44 @@
+% Coordinates in the central panel use the exact ramp solution at p=4.827.
+\begin{figure}[!htbp]
+\centering
+\begingroup
+\definecolor{speedblue}{HTML}{005E89}
+\definecolor{dragorange}{HTML}{BF4A0B}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth, every node/.style={font=\small\sffamily,text=slate}]
+ \fill[slate!7] (0,0) rectangle (3.45,3.18);
+ \fill[slate!7] (11.65,0) rectangle (15.1,3.18);
+ \fill[speedblue!3] (3.45,0) rectangle (11.65,3.18);
+ \foreach \x in {3.45,11.65}{
+  \draw[slate,dashed,line width=.6pt] (\x,-.08)--(\x,3.35);
+ }
+ \node at (1.72,2.69) {\ifzh 负侧储层\else Reservoir $-$\fi};
+ \node at (13.38,2.69) {\ifzh 正侧储层\else Reservoir $+$\fi};
+ \node at (1.72,1.99) {$\mu^-=0$};
+ \node at (13.38,1.99) {$\mu^+=0$};
+ \draw[dragorange,very thick,->] (3.9,1.28)--(1.46,1.28);
+ \draw[dragorange,very thick,->] (11.2,1.28)--(13.64,1.28);
+ \node[text=dragorange] at (2.05,.78) {$j_n^-<0$};
+ \node[text=dragorange] at (13.05,.78) {$j_n^+>0$};
+ \draw[slate,dashed,thick] (3.45,.38)--(11.65,2.73);
+ \draw[speedblue,very thick] plot[domain=0:1,samples=101] ({3.45+8.2*\x},{.38+2.35*(1-exp(-4.827*\x))/(1-exp(-4.827))});
+ \fill[speedblue] (3.45,.38) circle (1.8pt) (11.65,2.73) circle (1.8pt);
+ \node[text=speedblue] at (6.25,2.75) {$C(s,p)$};
+ \node at (8.43,1.36) {$g(s)$};
+ \node at (3.45,-.37) {$s=0$};
+ \node at (11.65,-.37) {$s=1$};
+ \draw[speedblue,very thick,->] (10.33,.47)--(4.77,.47)
+  node[midway,above=1pt,text=speedblue] {$J=j_n-VC<0$};
+ \draw[slate,thick,->] (12.0,3.72)--(14.12,3.72) node[right] {$\symbf n$};
+ \draw[speedblue,very thick,->] (3.45,3.72)--(6.98,3.72)
+  node[midway,above=1pt,text=speedblue] {\ifzh 速度控制\else Prescribed speed\fi\ \ $V>0$};
+ \draw[dragorange,very thick,->] (8.12,3.72)--(11.65,3.72)
+  node[midway,above=1pt,text=dragorange] {\ifzh 外部驱动力\else Applied force\fi\ \ $F$};
+\end{tikzpicture}
+\endgroup
+\ifzh
+\caption{随动控制体与测量量。虚线端面随界面向右平移。中央示意取 $g=0.4+0.1s$、$p=4.827$，直虚线与实线分别为平衡和迁移中的浓度。两侧材料通量方向相反，相对通量 $J$ 在全层恒定。箭头只表示方向。}
+\else
+\caption{Moving control volume and observables. Both dashed faces move to the right. The central panel shows the equilibrium ramp $g=0.4+0.1s$ (dashed) and the transported concentration at $p=4.827$ (solid). The material fluxes at the two faces have opposite signs. The relative flux $J$ is constant. Arrows indicate directions only.}
+\fi
+\label{fig:protocol}
+\end{figure}

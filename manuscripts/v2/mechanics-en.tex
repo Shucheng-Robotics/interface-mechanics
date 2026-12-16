@@ -1,0 +1,79 @@
+\section{Mechanics of a translating open layer}\label{sec:power}
+\subsection{Loading and exchange of solute}
+
+Let $X(t)$ be the position of a planar phase boundary and $V=\dot X$ its signed velocity relative to the material. We work per unit reference area, neglect deformation of the reference volume and take the normal from the minus to the plus phase. The layer occupies $z_-<z=x-X(t)<z_+$. We prescribe a constant speed during each run and change it between runs, keeping the temperature, background loading and material parameters fixed. A translating constraint supplies work. We denote by $F$ the generalised force it exerts on the layer, obtained from the opposite of the measured reaction after independent subtraction of apparatus and bulk contributions. Its power is $FV$. No additional bulk free-energy bias is included.
+
+The two moving faces exchange solute with reservoirs maintained at the same diffusion potential, chosen as zero. A steady state is assumed in the moving frame. Write $C$ for concentration per reference volume, $j_n$ for the material diffusion flux and $\mu$ for the diffusion potential. There is no independent surface storage, tangential transport or memory. Mass balance and a positive local resistivity $r(z)$ give
+\begin{equation}\label{eq:balance}
+ J=j_n-VC,\qquad \partial_z J=0,\qquad
+ d\mu=-j_n\,dR,\quad dR=r(z)\,dz .
+\end{equation}
+Let $R_0=\int dR\in(0,\infty)$ and $s=R_0^{-1}\int_{z_-}^{z}dR$. A prime denotes a derivative with respect to $s\in[0,1]$ and a bar the mean in this coordinate. Thus $\mu'=-R_0(J+VC)$. Integration gives
+\begin{equation}\label{eq:endflux}
+ J=-V\bar C,\qquad j_n^\pm=V(C^\pm-\bar C).
+\end{equation}
+One absolute face flux, the concentration there and $V$ suffice to measure the signed through-flux $J$. The difference of the face fluxes gives only $V(C^+-C^-)$. The control surfaces and the distinction between the two fluxes are illustrated in Fig.~\ref{fig:protocol}.
+
+\input{protocol}
+
+\subsection{Configurational work and structural resistance}
+
+We prescribe an equilibrium concentration $g(s)$ attached to the layer. The shape of this field and the resistivity translate rigidly. The solute can redistribute relative to them. With $a_{\rm chem}>0$ a constant chemical modulus, set
+\begin{equation}\label{eq:energy}
+ E_{\rm chem}[C,X]=
+ \int_{X+z_-}^{X+z_+}\frac{a_{\rm chem}}{2}
+   [C(x)-g(s(x-X))]^2\,dx,\qquad
+ \mu=a_{\rm chem}(C-g).
+\end{equation}
+This choice follows the moving equilibrium profile in \citet{KBS11}. Here the equal-potential faces fix $C^-=g(0)$ and $C^+=g(1)$. The integrand vanishes at both faces, so the moving limits make no contribution to a variation of $X$ at fixed instantaneous $C(x)$. Since $\partial_X g=-g'(s)\partial_xs$, the configurational contribution to the force is
+\begin{equation}\label{eq:reaction}
+\begin{aligned}
+ \left.\partial_X E_{\rm chem}\right|_C
+ &= \int_0^1\mu g'\,ds
+ = -\int_0^1 C\mu'\,ds\\
+ &=R_0\int_0^1 C(J+VC)\,ds
+ =R_0V\int_0^1(C-\bar C)^2\,ds .
+\end{aligned}
+\end{equation}
+Integration by parts uses $[\mu g]=[\mu^2/(2a_{\rm chem})]=0$, where brackets denote the plus value minus the minus value. Differentiating the energy along the entire travelling solution instead would also vary $C$ and would miss this force.
+
+Assume a structural dissipation potential $\beta V^2/2$ with constant $\beta>0$ and no local kinetic cross term. The overdamped balance and its power identity are
+\begin{equation}\label{eq:power}
+ F=\beta V+\left.\partial_X E_{\rm chem}\right|_C,\qquad
+ FV=\beta V^2+\int(J+VC)^2\,dR .
+\end{equation}
+The reservoir term $-[\mu]J$ vanishes. The two end phases have equal grand-potential density in this model. The actuator supplies the power needed for translation. For $V\ne0$,
+\begin{equation}\label{eq:var}
+  F/V=\beta+R_0\int_0^1(C-\bar C)^2\,ds .
+\end{equation}
+This secant resistance includes dissipation throughout the chosen control volume. Subtracting extrapolated bulk dissipation to define an interfacial excess changes its interpretation and can change its sign \citep{BB13}. We assume finite integrated resistances. For a layer of thickness $\delta$, bounded $r$ would give $R_0=O(\delta)$, whereas a term $\delta^{-1}r_{\rm i}(z/\delta)$ with a positive finite integral can retain a finite resistance \citep{Wu}.
+
+Near equilibrium, replace $C$ by $g$ in the quadratic dissipation and put $R_i=\int g^i\,dR$. The quadratic form is $(\beta+R_2)V^2+2R_1VJ+R_0J^2$. Eliminating $J$ at zero potential difference gives $\beta+R_2-R_1^2/R_0$, as also follows from the zero-cross-coupling specialisation of Eqs.~(16)--(18) in \citet{BB12} with $J_B=-J$. At finite speed the variance in \eqref{eq:var} depends on the transported field $C$.
+
+\subsection{Force and flux as functions of the same unknown}
+
+For a known concentration scale $C_*$, the velocity, force, flux and resistance scales are
+\[
+ V_*=\frac{a_{\rm chem}}{R_0},\qquad F_*=a_{\rm chem}C_*^2,\qquad
+ J_*=V_*C_*,\qquad \beta_*=\frac{F_*}{V_*}=R_0C_*^2 .
+\]
+The potential scale is $a_{\rm chem}C_*$. We write $p=V/V_*$ and reuse $F,J,C,g,\beta$ for dimensionless quantities. The equilibrium profile is the field at $p=0$. Put $u=C-g$. Equations~\eqref{eq:balance} and \eqref{eq:energy} yield
+\begin{equation}\label{eq:ode}
+ u'+pu=-J-pg,\qquad u(0)=u(1)=0.
+\end{equation}
+Multiplication by $e^{ps}$ and integration determine the unknown integration constant,
+\begin{equation}\label{eq:flux}
+ J(p)=-pY_g(p),\qquad Y_g(p)=\bar C=\frac{\int_0^1e^{ps}g(s)\,ds}{Z(p)},
+ \qquad Z(p)=\int_0^1e^{ps}\,ds .
+\end{equation}
+For a strictly increasing $g$, $g(0)<Y_g(p)<g(1)$ at every finite $p$. Consequently both material face fluxes in \eqref{eq:endflux} are nonzero during translation. Two impermeable faces could not support this protocol.
+
+Let $\omega_k=2\pi k$, $g_k=\int_0^1g(s)e^{-i\omega_k s}\,ds$, and define $C_k$ similarly. Integrating $u'=-p(C-\bar C)$ by parts gives $C_k=i\omega_k g_k/(p+i\omega_k)$ for $k\ne0$. The boundary term vanishes because $u(0)=u(1)$ even if $g(0)\ne g(1)$. Parseval's identity yields
+\begin{equation}\label{eq:force}
+ \begin{aligned}
+ F(p)&=pB(p), & B(p)&=\beta+b_g(p),\\
+ b_g(p)&=2\sum_{k\ge1}|g_k|^2 r_k(p),&
+ r_k(p)&=(1+p^2 x_k)^{-1},\qquad x_k=\omega_k^{-2}.
+ \end{aligned}
+\end{equation}
+Our targets are $\beta$ and $b_0=b_g(0)=\int_0^1(g-\bar g)^2\,ds$. The slope $B_0=F'(0)=\beta+b_0$ is the inverse linear mobility in these units. Values of ratios at zero are limits. All measurement errors below act on the raw $F,J$.

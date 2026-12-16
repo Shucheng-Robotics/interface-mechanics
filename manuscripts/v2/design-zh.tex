@@ -1,0 +1,316 @@
+\section{配对实验设计的误差界}\label{app:design}
+
+\subsection{观测量的约化}
+
+设 $p_i>0$ 为速度绝对值。在该档进行 $n_i$ 次力测量，其中 $m_i\le n_i$ 次同步测通量。两种读数均为正反方向各半。以横线表示各方向的样本均值，定义
+\[
+ F_o=\tfrac12(\bar F_+-\bar F_-),\qquad
+ J_e=\tfrac12(\bar J_++\bar J_-).
+\]
+由于 $n_i,m_i$ 已包含两个方向，以上两量的方差分别为 $\sigma^2 S_F^2/n_i$ 和 $\sigma^2 S_J^2/m_i$。未观测的通道在下文中略去。
+
+令 $g=\ell+h$，将扰动写为 $h=\sum_{k\ge1}(c_k\cos\omega_k s+s_k\sin\omega_k s)$，其中 $s_k$ 为正弦振幅。线性参考剖面 $\ell$ 的相应振幅为 $-2d/\omega_k$。展开傅里叶系数的模平方，得到
+\[
+ t_k=-2d s_k/\omega_k,\qquad e_k=(c_k^2+s_k^2)/2,\qquad
+ b_g(p)-b_\ell(p)=\sum_k r_k(p)(t_k+e_k).
+\]
+正弦和余弦模式对 $-J/p$ 的响应分别为 $-p\omega_k/(p^2+\omega_k^2)$ 和 $p^2/(p^2+\omega_k^2)$。在 $p=p_i$ 处有
+\begin{equation}\label{des:means}
+ \begin{aligned}
+ \mathbb E F_o-p b_\ell(p)&=p\left[\beta+\sum_k r_k(p)(t_k+e_k)\right],\\
+ \mathbb E J_e-J_{\ell,e}(p)&=-\frac{p^2}{2d}\sum_k r_k(p)t_k .
+ \end{aligned}
+\end{equation}
+其中 $J_{\ell,e}$ 是参考剖面通量的偶部。对配对设计和仿射估计器，限于上述两个观测量不会增大最优的最坏风险。对重复读数取平均即可消去与参数无关的重复测量残差。反射变换 $h(s)\mapsto-h(1-s)$ 保持先验、两项目标及式~\eqref{des:means} 不变，但使扣除参考后的通量奇部均值变号。将仿射估计器与反射后的估计器取平均，即可消去该奇部。由噪声的对称性和平方损失的凸性，最坏风险不增。力的偶部仅含独立的零均值噪声。
+
+直接积分得到计算所用的两项参考响应
+\[
+ b_\ell(p)=d^2\left[\frac{\coth(p/2)}{2p}-\frac1{p^2}\right],\qquad
+ J_\ell(p)=-p\left[0.4+d\left(\frac1{1-e^{-p}}-\frac1p\right)\right].
+\]
+\subsection{可计算的偏差与方差上界}
+
+取 $U=10^{-4}$、$\sigma_*=0.005$、$\rho=\sigma/\sigma_*$、$S_F=0.18$ 和 $S_J=8$。本附录用下式定义两个序列 $v,u$，
+\[
+ t_k/U=C_v x_k v_k,\qquad e_k/U=C_u x_k u_k,\qquad
+ C_v=\sqrt{8}\,da/U,\quad C_u=a^2/U .
+\]
+因为 $h(0)=h(1)$，由 Parseval 恒等式有
+\[
+ \tfrac12\sum_k\omega_k^2(c_k^2+s_k^2)=\|h'\|_2^2\le a^2 .
+\]
+故 $\|v\|_2\le1$、$u_k\ge0$、$\sum_k u_k\le1$。允许两序列在各自集合内独立变化，即可将原剖面类放宽。把 $\beta/U,v,u$ 依次排成列向量 $z$，记行向量 $x=(x_k)_k$ 和 $R(p)=(x_k r_k(p))_k$。令 $f=U/(\sigma_* S_F)$、$j_*=-U/(2d\sigma_* S_J)$，定义归一化观测、响应矩阵及目标矩阵为
+\begin{equation}\label{des:operators}
+ \begin{aligned}
+ X_i&=\left(\frac{F_o-p_i b_\ell(p_i)}{\sigma_* S_F},
+            \frac{J_e-J_{\ell,e}(p_i)}{\sigma_* S_J}\right)^{\mathsf T},
+ &\mathbb E X_i&=A(p_i)z,\\
+ A(p)&=\begin{pmatrix}fp&fp C_vR(p)&fp C_uR(p)\\
+                 0&j_*p^2 C_vR(p)&0\end{pmatrix},
+ &T&=\begin{pmatrix}1&0&0\\0&C_v x&C_u x\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+于是 $UTz=(\beta,b_0-d^2/12)^{\mathsf T}$。
+
+以 $c+\sum_i W_i X_i$ 估计 $Tz$，其中 $W_i$ 为 $2\times2$ 矩阵。令 $E=T-\sum_i W_iA(p_i)$，约束 $E_{\cdot,\beta}=0$，使估计器精确响应结构阻力的常数项。第 $j$ 行中，$E_{jv}v$ 的值域为以零为中心、半径为 $\|E_{jv}\|_2$ 的区间。$E_{ju}u$ 值域的闭包由零点和各个系数的闭凸包给出，区间端点为
+\[
+ l_j=\min(0,\inf_k E_{ju,k}),\qquad h_j=\max(0,\sup_k E_{ju,k}).
+\]
+将区间中心取作截距，得 $c_j=(l_j+h_j)/2$，此时最坏绝对偏差为 $B_j=\|E_{jv}\|_2+(h_j-l_j)/2$。由各次测量的独立性，
+\begin{equation}\label{des:risk}
+ \mathcal R\le\mathcal U,\qquad
+ \frac{\mathcal U^2}{U^2}=
+ \sum_{j=1}^2 B_j^2+
+ \rho^2\sum_i\left(\frac{\|W_{iF}\|_2^2}{n_i}
+                    +\frac{\|W_{iJ}\|_2^2}{m_i}\right).
+\end{equation}
+其中 $W_{iF},W_{iJ}$ 表示两列。未测通道的权重及方差贡献均置零。该界还允许两行的最大偏差分别由不同剖面达到。每个 $B_j$ 均为非负凸函数，方差项为平方范数的透视函数。因此，固定候选速度并允许实数次数时，平方目标对权重和次数联合凸。
+
+对于同步测量 $m_i=n_i$，由 Cauchy--Schwarz 不等式有
+\[
+ \sum_i\frac{\|W_i\|_F^2}{n_i}
+ \ge\frac{(\sum_i\|W_i\|_F)^2}{N},\qquad
+ n_i=N\frac{\|W_i\|_F}{\sum_l\|W_l\|_F}
+ \quad\text{时取等号},
+\]
+其中 $\|\cdot\|_F$ 表示 Frobenius 范数。若只允许 $M<N$ 次通量读数，可对 $M$ 次同步测量和 $N-M$ 次仅测力的实验分别应用此式。同一速度档的各组力读数按次数比例取加权均值即可合并。
+
+\subsection{可行方案的谱尾误差}
+
+优化只保留有限个模式。确定权重后，将残差重新计算至 $K'=4096$ 阶。对第 $j$ 行，令 $q_1=0$、$q_2=1$，记
+\[
+ L_e=q_j+f\sum_i |W_{i,jF}|p_i,\qquad
+ L_t=L_e+|j_*|\sum_i |W_{i,jJ}|p_i^2 .
+\]
+利用 $r_k\le1$ 和 $\sum_{k>K'} k^{-4}\le1/(3K'^3)$，有
+\begin{equation}\label{des:tail}
+ \sum_{k>K'} E_{jv,k}^2\le
+ \frac{(C_v L_t)^2}{3(2\pi)^4 K'^3},\qquad
+ \sup_{k>K'}|E_{ju,k}|\le\frac{C_u L_e}{[2\pi(K'+1)]^2}.
+\end{equation}
+第一项加到截断范数平方上，第二项的正负端点并入 $[l_j,h_j]$ 后再取中心。如此得到的截距和风险上界不要求真实剖面带限。
+
+\subsection{连续速度区间上的下界}
+
+任取与 $T$ 同型且仅有有限个非零频率的两行检验矩阵 $Y$，记 $(x)_+=\max(x,0)$ 及
+\[
+ \begin{aligned}
+ \gamma_j&=\max\left\{\|Y_{jv}\|_2,\,2\sum_k(Y_{ju,k})_+,\,2\sum_k(-Y_{ju,k})_+\right\},\\
+ H(p)&=\|Y A(p)^{\mathsf T}\|_F .
+ \end{aligned}
+\]
+将 $Y_{ju}$ 拆成正负部分，即有
+$|\langle E_j,Y_j\rangle|\le \gamma_j\|E_{jv}\|_2+\gamma_j(h_j-l_j)/2=\gamma_j B_j$。
+$Y$ 的结构阻力列不受约束。同步测量时，
+\[
+ |\langle T,Y\rangle|\le
+ \sum_j \gamma_j B_j+
+ \left(\sum_i\frac{\|W_i\|_F^2}{n_i}\right)^{1/2}
+ \left(\sum_i n_iH(p_i)^2\right)^{1/2}.
+\]
+再用一次 Cauchy--Schwarz 不等式，得到
+\begin{equation}\label{des:dual}
+ \mathcal U\ge
+ \frac{U|\langle T,Y\rangle|}
+ {\left(\sum_j \gamma_j^2+\rho^{-2}\sum_i n_i H(p_i)^2\right)^{1/2}} .
+\end{equation}
+若只提供 $M$ 次通量读数，相应灵敏度加权平方和至多为
+$M\sup H^2+(N-M)\sup\|YA_F^{\mathsf T}\|_2^2$，其中 $A_F$ 为力响应行。可以用残差等式的乘子选取 $Y$。式~\eqref{des:dual} 对任意这样的矩阵均成立，无须假定求解器已经达到最优。
+
+为控制格距 $\Delta$ 的网格点之间的灵敏度，对矩阵 $D=YA^{\mathsf T}$ 逐段作线性插值。由积分余项和三角不等式，
+\begin{equation}\label{des:interp}
+ \sup\|D\|_F\le \max_{\mathrm{grid}}\|D\|_F+
+             \tfrac18\Delta^2\sup\|D''\|_F .
+\end{equation}
+记 $C_k=C_v x_kY_{\cdot v,k}$、$D_k=C_u x_kY_{\cdot u,k}$。直接求导给出 $|(p r_k)''|\le6\sqrt{x_k}$ 和 $|(p^2 r_k)''|\le2$。于是 $D''$ 两列的范数分别不超过 $6f\sum_k\sqrt{x_k}\|C_k+D_k\|_2$ 和 $2|j_*|\sum_k\|C_k\|_2$。
+
+在 $N=24$ 时，记速度绝对值落在 $[0,12]$ 内的实验次数为 $n_L$。用 $L_Y,G_Y$ 分别控制 $H$ 在 $[0,12]$ 和 $[12,22]$ 上的上确界。正反配对要求 $n_L$ 为偶数，故必有 $n_L\ge20$ 或 $n_L\le18$。灵敏度加权平方和至多为 $n_LL_Y^2+(24-n_L)G_Y^2$。两类分别选择不同的 $Y$，使第一类 $L_Y<G_Y$、第二类 $L_Y>G_Y$，于是该上界分别在 20 次和 18 次处最大。此划分允许任意多个不同的速度档。
+
+两个含 148 阶模式的检验矩阵见 \texttt{dual.csv}。在 $\Delta=0.001$、$\rho=1$ 时，由式~\eqref{des:dual} 计算类内下界，结合式~\eqref{des:tail} 计算候选方案上界。最后两列单位为 $10^{-5}$，向外舍入。
+\[
+\begin{array}{ccccc}
+ n_L & L_Y\ (\text{约})&G_Y\ (\text{约})&
+ \text{类内下界}&\text{方案上界}\\
+ \hline
+ \ge20&0.276063&0.334602&7.6256265&7.6256363\\
+ \le18&0.302982&0.228029&7.6495457&7.6495548
+\end{array}
+\]
+就放宽后的准则而言，20 次中速与 4 次高速的方案距全局下界的相对差小于 $10^{-5}$。上述数值采用浮点计算，并以解析余项控制插值和谱尾误差。原物理类的 $\mathcal R$ 下界需另行证明。
+
+\section{原始剖面类上的仿射估计误差下界}\label{app:physical}
+
+\subsection{构造有限组可行剖面}
+
+对 $0\le r\le1/4$，在左半区间上令 $f_r$ 在 $[r,r+1/4]$ 内取 $1$，其余处取 $-1$，再关于中点对称延拓。定义 $h_r(0)=0$、$h_r'=a f_r$。由对称性和 $\int f_r=0$ 知 $h_r(1)=0$ 且 $h_r(1-s)=-h_r(s)$。因此 $\ell\pm h_r$ 均为允许的剖面。
+
+对一般扰动，分部积分给出 $s_k=2\int h'\cos(\omega_k s)\,ds/\omega_k$。一次贡献为
+\[
+ \sum_k t_k r_k(p)=-4d\int_0^1 h'(s)K_p(s)\,ds,\qquad
+ K_p(s)=\sum_{k\ge1}\frac{\cos(\omega_k s)}{\omega_k^2+p^2}.
+\]
+逐项比较余弦系数可验证
+\[
+ K_p(s)=\frac{\cosh(p(s-1/2))}{4p\sinh(p/2)}-\frac1{2p^2},\qquad
+ K_0(s)=\tfrac14(s^2-s+1/6).
+\]
+对 $\ell-h_r$，该贡献为 $T_r(p)=4da\int_0^1 f_rK_p\,ds$。在 $f_r$ 为正的两个区间上积分，即得
+\begin{equation}\label{des:witness}
+ \begin{aligned}
+ T_r(p)&=\frac{2da}{p^2}
+ \left[\frac{\cosh((3/8-r)p)}{\cosh(p/8)\cosh(p/4)}-1\right],\\
+ T_r(0)&=da\big[(3/8-r)^2-5/64\big].
+ \end{aligned}
+\end{equation}
+
+\subsection{正交投影与跨设计比较}
+
+设 $\xi,\eta$ 独立且等概率取 $\pm1$，另独立地以概率 $q$ 取 $I=1$，以概率 $1-q$ 取 $I=2$，其中 $0<q<1$。令
+\[
+ \beta=0.006+0.003\xi,\qquad
+ g=\ell-\eta h_{r_I},\qquad (r_1,r_2)=(r,0).
+\]
+将仿射估计器的误差投影至参数分布下的三个标准正交变量
+$\xi,\eta\mathbf{1}_{I=1}/\sqrt q,\eta\mathbf{1}_{I=2}/\sqrt{1-q}$。
+截距和剖面的二次贡献均与这些变量正交。由于 $h_{r_I}$ 关于中点反对称，通量中没有来自扰动的余弦项。记行向量 $z_*(p)=(0,\sqrt q\,T_r(p),\sqrt{1-q}\,T_0(p))$，其中下标零指 $r=0$。投影后，按各自的噪声参考尺度归一化的观测矩阵和原单位的目标矩阵为
+\[
+ D(p)=\begin{pmatrix}
+ p[(0.003,0,0)+z_*(p)]/S_F\\
+ -p^2 z_*(p)/(2d S_J)
+ \end{pmatrix},\qquad
+ H_0=\begin{pmatrix}
+ 0.003&0&0\\
+ 0&\sqrt q\,T_r(0)&\sqrt{1-q}\,T_0(0)
+ \end{pmatrix}.
+\]
+第一个矩阵按行给出。按各次有符号速度堆叠 $D(p)$，记为 $D_{\mathrm{all}}$。投影仅用于确定性误差部分，独立噪声的贡献保持不变。对任意仿射权重 $W$，最坏风险平方不小于先验平均，而先验平均又不小于
+$\|H_0-WD_{\mathrm{all}}\|_F^2+\sigma^2\|W\|_F^2$。
+对 $W$ 配方，得到
+\begin{equation}\label{des:affine}
+ \mathcal R^2\ge\operatorname{tr}(H_0 M^{-1}H_0^{\mathsf T}),\qquad
+ M=I_3+\sigma^{-2}D_{\mathrm{all}}^{\mathsf T}D_{\mathrm{all}} .
+\end{equation}
+该下界允许有偏的仿射估计器使用全部原始读数。
+
+对原布点，取 $r=0.03965$、$q=0.9405$，得 $\mathcal R\ge9.05099\times10^{-5}$。对任意 $N$ 次实验，取任意 $3\times2$ 矩阵 $Y_0$，将 Cauchy--Schwarz 不等式用于 $H_0 M^{-1/2}$ 和 $M^{1/2}Y_0$，得到
+\[
+ \mathcal R\ge
+ \frac{|\operatorname{tr}(H_0Y_0)|}
+ {\sqrt{\|Y_0\|_F^2+N\sigma^{-2}\sup_{|p|\le22}\|D(p)Y_0\|_F^2}} .
+\]
+取 $r=0.05276739$、$q=0.72247099$ 和 $Y_0=M_*^{-1}H_0^{\mathsf T}$。在式~\eqref{des:affine} 中，对速度 $5.439546$ 和 $22$ 的 $D^{\mathsf T}D$ 分别赋予次数权重 $24(0.79992609)$ 和 $24(0.20007391)$，构成 $M_*$。分数次数仅用于选取检验矩阵。由 $|t_k|\le4da x_k$、$\sum_k x_k=1/24$ 及式~\eqref{des:interp} 所用的导数界，
+\[
+ \sup_p\|(D(p)Y_0)''\|_F\le
+ \frac{da}{6}\sqrt{\left(\frac{6}{2\pi S_F}\right)^2+
+                    \left(\frac{2}{2d S_J}\right)^2}
+ \,\|(Y_0)_{2:3,\cdot}\|_F ,
+\]
+其中子矩阵由最后两行组成。取格距 $0.001$，由式~\eqref{des:interp} 得到 $N=24$、$\sigma=0.005$ 时 $\mathcal R\ge6.98498\times10^{-5}$。反向运动只改变力响应行的符号，故这两个仿射误差下界均无须假定实验正反配对。
+
+\subsection{测量通量能带来多大的精度改善？}\label{des:only}
+
+记 $\mathcal R_F$ 为任意仅用力读数的仿射估计器的风险。本节取 $N=24$、$\sigma=0.005$ 及 $|p|\le22$。取独立等概率符号 $\xi,\eta$，以 $\beta=0.006+0.003\xi$、$g=\ell-\eta h_0$ 构造四个等概率模型。由式~\eqref{des:witness}，
+\[
+ T_0(p)=\frac{2da}{p^2}\big[1-\operatorname{sech}(p/4)\big],\qquad
+ T_0(0)=\frac{da}{16}=0.0003125 .
+\]
+四个模型的二次贡献相同。投影到 $\xi,\eta$ 并仅保留力观测行，得
+\[
+ D_F(p)=\frac{p}{S_F}\big(0.003,T_0(p)\big),\qquad
+ H_F=\operatorname{diag}\big(0.003,T_0(0)\big).
+\]
+归一化后力噪声的协方差为 $\sigma^2 I_N$。沿用式~\eqref{des:affine} 的论证，
+\begin{equation}\label{des:fixed}
+ \mathcal R_F^2\ge\operatorname{tr}(H_F M_F^{-1} H_F^{\mathsf T}),\qquad
+ M_F=I_2+\sigma^{-2}\sum_i n_i D_F(p_i)^{\mathsf T}D_F(p_i).
+\end{equation}
+速度反向不改变矩阵外积，故 $n_i$ 计入 $|p|=p_i$ 的全部实验。取 $p_i=4.827,22$ 及相应次数 $n_i=18,6$，由式~\eqref{des:fixed} 得 $\mathcal R_F\ge8.41627\times10^{-5}$。结合式~\eqref{eq:gain} 的联合测量风险上界可知，相对于同一布点下仅测力的最佳仿射估计器，联测的最坏联合误差降幅至少为 $1-7.650/8.41627>9.10\%$。
+
+若允许在实验前重新选择全部力测量速度，仍可按上一节的方法使用 Cauchy--Schwarz 不等式。对任意非零的 $2\times2$ 矩阵 $Y_F$，
+\begin{equation}\label{des:all}
+ \mathcal R_F\ge
+ \frac{|\operatorname{tr}(H_FY_F)|}
+ {\sqrt{\|Y_F\|_F^2+24\sigma^{-2}\sup_{|p|\le22}\|D_F(p)Y_F\|_2^2}} .
+\end{equation}
+令 $Y_F=M_{F,*}^{-1}H_F^{\mathsf T}$，其中 $M_{F,*}$ 按式~\eqref{des:fixed} 在速度 $4.74464$ 和 $22$ 处构造，权重分别取 $24(0.794826)$ 和 $24(0.205174)$。这两档速度仅用于确定检验矩阵。$D_F$ 的第一项是线性的，对第二项使用 $t_k$ 和 $(p r_k)''$ 的界，得
+\[
+ \sup_p\|(D_F(p)Y_F)''\|_2
+ \le \frac{24da}{S_F}\sum_k x_k^{3/2}\|(Y_F)_{2,\cdot}\|_2
+ \le \frac{da}{2\pi S_F}\|(Y_F)_{2,\cdot}\|_2 .
+\]
+在 $[0,22]$ 上以 $0.001$ 为格距，网格点上的最大范数小于 $8.268912\times10^{-8}$，二阶导数界小于 $9.41312\times10^{-8}$。由式~\eqref{des:interp} 得全区间上确界小于 $8.268914\times10^{-8}$，代入式~\eqref{des:all} 得 $\mathcal R_F\ge8.376\times10^{-5}$。在同步测通量不另计成本时，联测的最坏联合误差降幅仍至少为 $1-7.650/8.376>8.66\%$。两项比较均针对预先确定的布点，允许仿射估计器有偏。
+
+\section{低噪声下两种布点的优劣反转}\label{app:reversal}
+
+\subsection{两档速度下不可区分的剖面}
+
+取 $p_1=4.827$、$p_2=22$、$q_i=p_i^2$、$\mathcal K=\{1,2,4\}$ 及 $\lambda_k=\omega_k^2$。令
+\[
+ u_k=\frac{(\lambda_k+q_1)(\lambda_k+q_2)}
+              {\prod_{j\in\mathcal K\setminus\{k\}}(\lambda_j-\lambda_k)},
+ \qquad c_*=\frac{a}{\sum_{k\in\mathcal K}|u_k|},\qquad
+ v_k=c_*u_k .
+\]
+部分分式分解给出
+\[
+ \Phi(q)=\sum_{k\in\mathcal K}\frac{v_k}{q+\lambda_k}
+     =c_*\frac{(q-q_1)(q-q_2)}{\prod_{k\in\mathcal K}(q+\lambda_k)} .
+\]
+等价地，可将矩阵 $[(q_i+\lambda_k)^{-1}]_{i,k}$ 的两个行向量作叉积，再把结果的 $\ell^1$ 范数归一至 $a$，所得向量与 $v$ 至多相差一个符号。取 $\beta=0.006$ 及
+\[
+ g_\pm(s)=\ell(s)\pm\sum_{k\in\mathcal K}\frac{v_k}{\omega_k}\sin(\omega_k s).
+\]
+端点和均值保持不变，且 $\|g_\pm'-d\|_\infty\le\sum_k |v_k|=a$。两剖面的二次项相同。根据式~\eqref{des:means}，并注意到扰动无余弦项，
+\[
+ \Delta b_g(p)=-4d\Phi(p^2),\qquad
+ \Delta F=p\Delta b_g(p),\qquad
+ \Delta J=-\frac{p^2}{2d}\Delta b_g(p).
+\]
+在全部四个有符号速度上，两个模型的两通道读数均相同。在相同加性噪声下，无论重复多少次，观测数据的联合分布均一致。即使允许非线性估计，两模型上的平均平方误差也不小于 $b_0$ 半差的平方。因此
+\begin{equation}\label{rev:gap}
+ \inf_{\widehat\theta}\mathcal R(\xi_{18+6},\widehat\theta)
+ \ge \tfrac12|\Delta b_0|
+ =\frac{2dc_*q_1q_2}{\prod_{k\in\mathcal K}\lambda_k}
+ >5.56459\times10^{-6}.
+\end{equation}
+
+\subsection{原布点上的显式估计器}
+
+保留原方案的十二档速度，每档正反向各一次，两通道均可用。仅用其中六档即可给出下述风险上界。记 $\widehat B(p)=F_o(p)/p$，令
+\[
+ \widehat B_0=\frac{4\widehat B(0.5)-\widehat B(1)}{3}.
+\]
+对各模式有 $(4r_k(0.5)-r_k(1))/3-1=-x_k^2/[4(1+x_k/4)(1+x_k)]$。由于 $g$ 的取值区间长度为 $d$，故 $b_0\le d^2/4$，从而 $\widehat B_0$ 的绝对偏差不超过 $\delta_T=d^2/[16(2\pi)^4]$。
+
+估计结构阻力时，取 $p_i=3,10,16,22$，重新记 $q_i=p_i^2$。由式~\eqref{des:means} 可知，统计量
+\[
+ Z_i=\widehat B(p_i)-b_\ell(p_i)
+   +\frac{2d}{p_i^2}\big[J_e(p_i)-J_{\ell,e}(p_i)\big]
+\]
+的期望为 $\beta+\sum_k e_k r_k(p_i)$。用下式选取权重
+\[
+ H(x)=\frac{\prod_{k=1}^3(1-x/x_k)}{\prod_{i=1}^4(1+q_i x)}
+     =\sum_{i=1}^4\frac{w_i}{1+q_i x},\qquad
+ w_i=\frac{\prod_{k=1}^3(1+1/(q_i x_k))}
+           {\prod_{j\ne i}(1-q_j/q_i)} .
+\]
+于是 $\sum_i w_i=1$，当 $k\le3$ 时 $H(x_k)=0$，其余谱点满足 $0\le H(x_k)\le1$。由 $\sum_k e_k/x_k\le a^2$，估计量 $\sum_i w_i Z_i$ 的偏差落在 $[0,a^2x_4]$ 内。定义
+\[
+ \delta_\beta=\tfrac12a^2 x_4,\qquad
+ \widehat\beta=\sum_i w_i Z_i-\delta_\beta,\qquad
+ \widehat b_0=\widehat B_0-\widehat\beta .
+\]
+两个分项的绝对偏差分别不超过 $\delta_\beta$ 和 $\delta_T+\delta_\beta$。构造 $\widehat B_0$ 和 $\widehat\beta$ 所用的实验互不重叠，故二者的误差相互独立，方差分别为 $\sigma^2\nu_T^2$ 和 $\sigma^2\nu_\beta^2$，其中
+\[
+ \nu_T^2=\frac{65 S_F^2}{18},\qquad
+ \nu_\beta^2=\tfrac12\sum_i w_i^2
+     \left[\frac{S_F^2}{p_i^2}+\frac{4d^2 S_J^2}{p_i^4}\right].
+\]
+取 $\sigma=10^{-5}$，代入 $\nu_T\simeq0.342053$ 和 $\nu_\beta\simeq0.108389$，得
+\begin{equation}\label{rev:upper}
+ \mathcal R(\xi_{\mathrm{ref}},\widehat\theta)
+ \le\sqrt{\delta_\beta^2+(\delta_T+\delta_\beta)^2+
+             \sigma^2(2\nu_\beta^2+\nu_T^2)}
+ <4.862\times10^{-6}.
+\end{equation}
+该上界低于式~\eqref{rev:gap} 的下界。因此在这一噪声水平下，原布点上的一个仿射估计器就能使最坏联合误差低于固定 $18+6$ 布点上的任何估计器。此处改变噪声水平时，两套布点均保持不变。
