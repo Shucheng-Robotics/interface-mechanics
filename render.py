@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 CSS = (ROOT / "style.css").read_text(encoding="utf-8-sig")
 NOTES = ["configurational-force/index.md", "configurational-force/zh.md",
-         "moving-planar-layer/index.md"]
+         "moving-planar-layer/index.md", "sharp-limit/index.md",
+         "mobility-review/index.md"]
 
 
 def render(src):
@@ -26,8 +27,14 @@ def render(src):
         link = '<a href="zh.html" lang="zh-CN">中文版</a>' if eng else '<a href="index.html">English</a>'
     elif src.parent.name == "moving-planar-layer":
         note = "界面力学　/　数值研究 02"
-    else:
+    elif src.parent.name == "sharp-limit":
         note = "界面力学　/　匹配渐近展开 03"
+    elif src.parent.name == "mobility-review":
+        note = "界面力学　/　文献与研究问题 04"
+    else:
+        note = "界面力学　/　耗散机制的可识别性 05"
+    if src.parent.name in ("sharp-limit", "mobility-review", "identifiability"):
+        link = '<a href="../index.html">全部研究笔记</a>'
     proc = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5",
                            "--mathml", "--wrap=none", "--fail-if-warnings"],
                           input=rest, capture_output=True, encoding="utf-8")

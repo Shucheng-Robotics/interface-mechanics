@@ -1,6 +1,6 @@
 # Interface mechanics
 
-Two independent notes on transport, power and configurational force at moving interfaces. The repository contains original derivations, computational examples and checks. The published paper is linked by [DOI](https://doi.org/10.1016/j.jmps.2026.106887).
+Research notes on transport, power and configurational force at moving interfaces. The repository contains original derivations, computational examples and checks. The published paper is linked by [DOI](https://doi.org/10.1016/j.jmps.2026.106887).
 
 ## 01 · Finite-thickness configurational force
 
@@ -14,6 +14,22 @@ A technical discussion of Appendix A.4 and Eqs. (91)–(97), with three consiste
 
 从法向扩散求出耦合阻力系数，再用两个算例分别核对总耗散和含外加平移场的力速响应。材料参数均为演示用的无量纲数值。
 
+## 03 · 匹配渐近展开与非零锐界面极限
+
+[中文推导](https://shucheng-robotics.github.io/interface-mechanics/sharp-limit/) · [脚本和数据](sharp-limit/)
+
+## 04 · 界面迁移率与溶质拖曳
+
+[文献与研究问题](https://shucheng-robotics.github.io/interface-mechanics/mobility-review/) · [文献表](mobility-review/references.csv) · [BibTeX](mobility-review/references.bib) · [95 个算例](mobility-review/bvp-results.csv)
+
+## 研究问题
+
+1. **正问题**　怎样由界面结构、浓度与局部输运性质预测非线性拖曳？比较等势、单侧无扩散与同相远场供给。
+2. **反问题**　仅凭力速数据会丢失哪些信息？何时增加穿透通量能区分不同的内部剖面？
+3. **加载试验**　法向牵引如何改变结构与扩散两部分阻力？检验不同化学膨胀分布下的载荷响应。
+
+这些笔记区分已有文献、形式渐近推导和研究假设。数值算例均为无量纲模型检验，尚无材料标定。
+
 ## Reproduce
 
 The committed HTML notes include their equations and images. Use a browser with native MathML support. Rebuild from the repository root with Python 3.12 and Pandoc 3. The first two commands use SymPy and the NumPy/SciPy/Matplotlib stack respectively.
@@ -21,7 +37,9 @@ The committed HTML notes include their equations and images. Use a browser with 
 ```sh
 python configurational-force/verify.py
 python moving-planar-layer/planar.py
+python sharp-limit/check_limit.py
+python mobility-review/check_drag.py
 python render.py
 ```
 
-The second command regenerates the three figures and five data tables. The [static landing page](https://shucheng-robotics.github.io/interface-mechanics/) links to both studies.
+The second command regenerates the three figures and five data tables. The [static landing page](https://shucheng-robotics.github.io/interface-mechanics/) links to all studies.
