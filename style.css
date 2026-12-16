@@ -28,3 +28,7 @@ code{background:#edf1f4;border-radius:4px;font-size:.91em;padding:.15em .4em;ove
 pre{white-space:pre-wrap}footer{margin-top:2.8em;padding-top:1.5em;border-top:1px solid var(--line)}
 @media(max-width:740px){main{margin:0 auto}body,body:lang(zh-CN){font-size:15px}nav{grid-template-columns:1fr}h2{font-size:1.32em}ul,ol{padding-left:1.5em}.formula{padding:.6em .3em}}
 @media print{body,body:lang(zh-CN){background:white;font-size:10pt}main{box-shadow:none;padding:0;margin:0;max-width:none}.formula,.tablewrap{overflow:visible}table{font-size:9pt}nav,footer{display:none}.formula math{font-size:10pt}tr,.formula,figure{break-inside:avoid}td,th{min-width:0}a{color:inherit}@page{margin:14mm}}
+@media screen and (max-width:740px){
+p math:not([display="block"]),li math:not([display="block"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.formula math{min-width:max-content}
+}

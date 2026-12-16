@@ -28,6 +28,12 @@ A technical discussion of Appendix A.4 and Eqs. (91)–(97), with three consiste
 
 已知力速不能保证剖面唯一。研究稿给出等势条件下独立通量可恢复的信息和有限观测的严格反例，比较平滑层与局部双峰的重建误差。
 
+## 06 · 界面耗散的稳定性上下界
+
+[推导、反例与数值核验](https://shucheng-robotics.github.io/interface-mechanics/stability/) · [程序与数据](stability/) · [24 点最坏误差界](stability/brackets.csv)
+
+在相同的原始力、通量和先验条件下比较总阻力、两个分项与剖面，分别给出连续观测的渐近率与固定测点的误差界。
+
 ## 研究问题
 
 1. **正问题**　怎样由界面结构、浓度与局部输运性质预测非线性拖曳？比较等势、单侧无扩散与同相远场供给。
@@ -48,6 +54,8 @@ python mobility-review/check_drag.py
 python identifiability/invert.py
 python identifiability/verify.py
 python identifiability/figures.py
+python stability/check.py
+python stability/plot.py
 python render.py
 ```
 
