@@ -1,20 +1,26 @@
-# Configurational driving force in a moving interphase of finite thickness
+# A spherical test of Eq. (93) · 式（93）的球面检验
 
 Independent technical note for discussion with the authors of [Wu, Wang & Li, JMPS **219**, 106887](https://doi.org/10.1016/j.jmps.2026.106887).
 
-**Read in a browser**　[English](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/) · [中文](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/zh.html)
+**One-page question for the authors**　[中文](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/zh.html) · [English](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/)
 
-**Read on GitHub**　[English derivation](index.md) · [中文推导](zh.md)
+**Original discussion and proposed revision**　[中文长版](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/full-zh.html) · [Full English note](https://shucheng-robotics.github.io/interface-mechanics/configurational-force/full-en.html)
 
 ## Question
 
-For a homogeneous solid at identity deformation under uniform hydrostatic stress, direct substitution in Eq. (93) gives a residual of $8\varepsilon Hq$. What rate and thickness-derivative conventions would remove this residual?
+At fixed identity deformation, moving a fictitious spherical layer in a uniform solid leaves the total energy unchanged. Reading $\mathbf F:\mathbf P$ as the full three-dimensional contraction, I obtain $8\varepsilon Hq$ from terms 2 and 4 of Eq. (93). Which term cancels this residual, or which assumption excludes the state?
 
-The note follows Appendix A.4 through Eqs. (91)–(97). It separates the material and surface velocities, retains the normal-column work and checks the tangential stress traction. The proposed expression applies to a regular thin layer through first order. Three consistency tests and questions for the authors are included. This is a discussion draft, independent of the authors and journal.
+The short note uses Eqs. (92)–(93) and footnote 6. It checks one first-order prediction. This test alone cannot determine the general correction. The original discussion follows Appendix A.4 through Eqs. (91)–(97) and includes a conditional proposal for a regular thin layer.
+
+The source files are [brief-zh.md](brief-zh.md) and [brief-en.md](brief-en.md) for the short note, and [zh.md](zh.md) and [index.md](index.md) for the full discussion.
 
 ## Reproduction
 
-Download [index.html](index.html) or [zh.html](zh.html) and open the saved file in a browser that supports MathML. Equations and styles are embedded. The two language versions cover the same force calculation.
+Open [index.html](index.html) or [zh.html](zh.html) in a browser with MathML support. Equations, the diagram and styles are embedded. With the supplementary calculations collapsed, the note prints on one A4 page. To rebuild all four pages from the repository root, use Python 3.10+ and Pandoc 3.
+
+~~~sh
+python render.py configurational-force/index.md configurational-force/zh.md
+~~~
 
 With Python 3 and SymPy, run the following in this directory.
 

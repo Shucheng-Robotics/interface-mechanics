@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 172">
+  <title>Meridional section of the spherical layer</title>
+  <defs>
+    <marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#1b3640"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#126b66">
+    <circle cx="84" cy="86" r="63" stroke="#c9e6e0" stroke-width="16"/>
+    <circle cx="84" cy="86" r="55" stroke-width="1"/>
+    <circle cx="84" cy="86" r="71" stroke-width="1"/>
+    <circle cx="84" cy="86" r="63" stroke-dasharray="4 3" stroke-width="1.35"/>
+  </g>
+  <g stroke="#1b3640" fill="none">
+    <path d="M84 86 29.44 117.5" stroke-width="1.4" marker-end="url(#end)"/>
+    <path d="M132.26 45.5 173.1 11.25" stroke-width="1.8" marker-end="url(#end)"/>
+    <path d="M139 86v29M155 86v29" stroke-width=".9"/>
+    <path d="M122 109H139M172 109H155" stroke-width="1.1" marker-end="url(#end)"/>
+    <path d="M139 109h16" stroke-width=".8"/>
+  </g>
+  <g fill="#1b3640">
+    <circle cx="84" cy="86" r="2.5"/>
+    <circle cx="132.26" cy="45.5" r="2.5"/>
+    <g font-family="Cambria Math,Times New Roman,serif" font-size="20">
+      <text x="50" y="95" font-style="italic">R</text>
+      <text x="172" y="34" font-weight="bold">n<tspan font-size="13" dy="4">0</tspan></text>
+      <text x="163" y="133">2<tspan font-style="italic">ε</tspan></text>
+    </g>
+  </g>
+</svg>
