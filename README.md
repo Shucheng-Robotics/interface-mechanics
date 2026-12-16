@@ -34,6 +34,12 @@ A technical discussion of Appendix A.4 and Eqs. (91)–(97), with three consiste
 
 在相同的原始力、通量和先验条件下比较总阻力、两个分项与剖面，分别给出连续观测的渐近率与固定测点的误差界。
 
+## 07 · 界面耗散的最优实验设计
+
+[理论、布点与带噪检验](https://shucheng-robotics.github.io/interface-mechanics/design/) · [复现说明](design/) · [实验次数与估计权重](design/weights.csv) · [模拟统计](design/simulation.csv)
+
+在相同实验预算下比较 24 个不同速度与中高速重复测量。给出配对试验的稳健误差界、原始斜率约束下的独立下界与受限通量方案。
+
 ## 研究问题
 
 1. **正问题**　怎样由界面结构、浓度与局部输运性质预测非线性拖曳？比较等势、单侧无扩散与同相远场供给。
@@ -56,7 +62,11 @@ python identifiability/verify.py
 python identifiability/figures.py
 python stability/check.py
 python stability/plot.py
+python design/design.py
+python design/physical.py
+python design/validate.py
+python design/charts.py
 python render.py
 ```
 
-The second command regenerates the three figures and five data tables. The [static landing page](https://shucheng-robotics.github.io/interface-mechanics/) links to all studies.
+For the experiment design study, install the [pinned dependencies](design/requirements.txt) in an isolated environment. The second command regenerates the three figures and five data tables. The [static landing page](https://shucheng-robotics.github.io/interface-mechanics/) links to all studies.
