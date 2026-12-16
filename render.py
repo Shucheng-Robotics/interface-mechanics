@@ -16,7 +16,7 @@ NOTES = ["configurational-force/index.md", "configurational-force/zh.md",
 
 
 def render_brief(dest, eng):
-    """Keep the original author-facing URLs short and the full derivations separate."""
+    """Render a guided argument at the original URLs, with links to the first draft."""
     directory = dest.parent
     source = directory / ("brief-en.md" if eng else "brief-zh.md")
     first, rest = source.read_text(encoding="utf-8-sig").split("\n", 1)
@@ -33,18 +33,21 @@ def render_brief(dest, eng):
     css = (directory / "brief.css").read_text(encoding="utf-8-sig")
     lang = "en" if eng else "zh-CN"
     switch = '<a href="zh.html" lang="zh-CN">中文</a>' if eng else '<a href="index.html" lang="en">English</a>'
-    page = "§ 4.9.1 · p. 21" if eng else "§ 4.9.1 · 第 21 页"
+    page = "Appendix A.4 · Eqs. (91)–(97)" if eng else "附录 A.4 · 式（91）至（97）"
     archive = "full-en.html" if eng else "full-zh.html"
-    label = "Original derivation and proposed revision" if eng else "原讨论稿全文与候选修正式"
-    tests = "Three consistency checks" if eng else "原稿中的三项检验"
+    label = "Original discussion draft · (A.7) to (97)" if eng else "原版讨论稿全文 · 从（A.7）到（97）"
+    tests = "Verification script · 21 checks" if eng else "符号核算脚本 · 21 项检验"
+    up = "Back to top ↑" if eng else "返回页首 ↑"
+    body = body.replace('<div id="results" class="part">', '<div id="results" class="part"><span id="s6"></span>')
     out = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Wu, Wang &amp; Li · JMPS 106887</title><style>{css}</style></head>
-<body><main>
-<header><div class="cite"><a href="https://doi.org/10.1016/j.jmps.2026.106887">Wu, Wang &amp; Li · <i>JMPS</i> 219 (2027) 106887</a><span>{page}</span></div>{switch}</header>
+<body><main id="top">
+<header><a class="archive" href="{archive}">{label} ↗</a>{switch}</header>
+<div class="cite"><a href="https://doi.org/10.1016/j.jmps.2026.106887">Wu, Wang &amp; Li · <i>JMPS</i> 219 (2027) 106887</a><span>{page}</span></div>
 <h1>{title}</h1>
 {body}
-<footer><a href="{archive}">{label}</a><a id="s6" href="{archive}#s6">{tests}</a></footer>
+<footer><a href="verify.py">{tests}</a><a href="#top">{up}</a></footer>
 </main></body></html>
 """
     dest.write_text(out, encoding="utf-8", newline="\n")
@@ -68,8 +71,8 @@ def render(src):
         link = '<a href="https://github.com/Shucheng-Robotics/interface-mechanics">推导与数据</a>'
     elif src.parent.name == "configurational-force":
         note = "Interface mechanics  /  Technical note 01" if eng else "界面力学　/　技术讨论 01"
-        link = ('<a href="index.html">Short version</a> · <a href="full-zh.html" lang="zh-CN">中文版</a>'
-                if eng else '<a href="zh.html">返回短版</a> · <a href="full-en.html">English</a>')
+        link = ('<a href="index.html">Revised discussion</a> · <a href="full-zh.html" lang="zh-CN">中文版</a>'
+                if eng else '<a href="zh.html">返回新版讨论稿</a> · <a href="full-en.html">English</a>')
     elif src.parent.name == "moving-planar-layer":
         note = "界面力学　/　数值研究 02"
     elif src.parent.name == "sharp-limit":
