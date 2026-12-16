@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 CSS = (ROOT / "style.css").read_text(encoding="utf-8-sig")
 NOTES = ["configurational-force/index.md", "configurational-force/zh.md",
          "moving-planar-layer/index.md", "sharp-limit/index.md",
-         "mobility-review/index.md"]
+         "mobility-review/index.md", "identifiability/index.md"]
 
 
 def render(src):

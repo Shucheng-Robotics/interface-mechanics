@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interface mechanics · Research notes</title><link rel="stylesheet" href="style.css"></head>
 <body><main id="top"><header><div class="meta"><span>Research notes　/　界面力学</span><a href="https://github.com/Shucheng-Robotics/interface-mechanics">GitHub</a></div><h1>Interface mechanics</h1></header>
+<p lang="zh-CN"><a href="identifiability/">最新研究 · 界面耗散机制的可识别性 →</a></p>
 <p>Independent derivations, literature comparisons and reproducible calculations on interface mechanics.</p>
 <h2>01　Configurational force in a moving interphase</h2><p>How should the driving force behave when a curved layer is placed in a uniformly stressed solid? A discussion of Appendix A.4 and Eqs. (91)–(97) in <a href="https://doi.org/10.1016/j.jmps.2026.106887">Wu, Wang &amp; Li, JMPS 219, 106887</a>.</p><p><a href="configurational-force/">English note →</a>　<a href="configurational-force/zh.html" lang="zh-CN">中文推导 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/configurational-force">Symbolic checks</a></p>
 <section lang="zh-CN"><h2>02　移动平层的扩散阻力和力速关系</h2><p>从一维组分输运求出三个厚度积分，计算渗透率、耦合强度和扩散阻力。再用外部平移的参考浓度场，比较低速近似与精确反演的速度。</p><p><a href="moving-planar-layer/">理论与图表 →</a>　<a href="moving-planar-layer/calculator.html">交互计算器 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/moving-planar-layer">程序与数据</a></p>
@@ -10,4 +11,8 @@
 <p>比较阻力相加的文献先例，分析宏观测量如何区分内部结构，提出受控加载和通量检验。</p>
 <p><a href="mobility-review/">文献核查与研究问题 →</a>　<a href="mobility-review/references.bib">BibTeX</a>　<a href="mobility-review/references.csv">文献表</a></p>
 <a href="mobility-review/"><img src="mobility-review/drag-spectrum.png" alt="单峰与双峰浓度的速度依赖拖曳"></a></section>
+<section lang="zh-CN"><h2>05　力速曲线和溶质通量能辨识哪些界面耗散机制？</h2>
+<p>两条浓度曲线可以产生完全相同的力速响应。加入独立通量测量，能恢复哪些信息？从严格双解到带噪反演，比较积分阻力与局部峰形的可信度。</p>
+<p><a href="identifiability/">理论与完整证明 →</a>　<a href="identifiability/index.html#s6">带噪算例 →</a>　<a href="https://github.com/Shucheng-Robotics/interface-mechanics/tree/main/identifiability">代码与数据</a></p>
+<a href="identifiability/"><img src="identifiability/reconstruction.png" alt="平滑浓度层与尖锐双峰的联合反演对比"></a></section>
 <footer><span>Independent calculations · Discussion drafts</span></footer></main></body></html>
