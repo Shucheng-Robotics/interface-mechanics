@@ -1,5 +1,7 @@
 # 界面迁移中结构阻力与扩散阻力的辨识
 
+**双语论文初稿**　[中文 PDF](manuscripts/interface-zh.pdf) · [English PDF](manuscripts/interface-en.pdf) · [LaTeX 源码和编译说明](manuscripts/) · [下载源文件及复现包](https://raw.githubusercontent.com/Shucheng-Robotics/interface-mechanics/main/manuscripts/interface-manuscripts-source.zip)
+
 **有限实验下的界面耗散机制研究** · [阅读完整研究故事](https://shucheng-robotics.github.io/interface-mechanics/study/) · [查看正文源稿](study/index.md) · [实验方案和代码](design/)
 
 两种界面的零速扩散阻力相差 20.7%，但最高速度下的力和通量可以完全相同。用 24 次实验怎样分清两种阻力？本研究从功率平衡出发，先确定力和通量能够识别的信息，再用最坏误差界选择测量速度与重复次数。

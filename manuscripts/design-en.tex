@@ -1,0 +1,207 @@
+\section{Bounds for the paired design problem}\label{app:design}
+
+\subsection{Reduction of the observations}
+
+Let $p_i>0$ denote a speed magnitude. Of the $n_i$ force measurements and $m_i\le n_i$ flux measurements at this magnitude, half of each are made in each direction. With bars denoting the two sample means, define
+\[
+ F_o=\tfrac12(\bar F_+-\bar F_-),\qquad
+ J_e=\tfrac12(\bar J_++\bar J_-).
+\]
+The averages include both directions in the counts $n_i,m_i$. The variances are thus $\sigma^2 S_F^2/n_i$ and $\sigma^2 S_J^2/m_i$. A missing channel is omitted throughout.
+
+For $g=\ell+h$, write $h=\sum_{k\ge1}(c_k\cos\omega_k s+b_k\sin\omega_k s)$, where $b_k$ denotes a sine amplitude. The corresponding amplitude of $\ell$ is $-2d/\omega_k$. Expanding the square of the Fourier coefficients gives
+\[
+ t_k=-2d b_k/\omega_k,\qquad e_k=(c_k^2+b_k^2)/2,\qquad
+ b_g(p)-b_\ell(p)=\sum_k r_k(p)(t_k+e_k).
+\]
+The response of $-J/p$ to a sine is $-p\omega_k/(p^2+\omega_k^2)$ and that to a cosine is $p^2/(p^2+\omega_k^2)$. Consequently, at $p=p_i$,
+\begin{equation}\label{des:means}
+ \begin{aligned}
+ \mathbb E F_o-p b_\ell(p)&=p\left[\beta+\sum_k r_k(p)(t_k+e_k)\right],\\
+ \mathbb E J_e-J_{\ell,e}(p)&=-\frac{p^2}{2d}\sum_k r_k(p)t_k .
+ \end{aligned}
+\end{equation}
+Here $J_{\ell,e}$ is the even part of the flux for $\ell$. For paired affine estimation this projection entails no loss in worst-case risk. Averaging the replicates removes parameter-independent noise. The reflection $h(s)\mapsto-h(1-s)$ preserves the admissible class, the targets and \eqref{des:means}, but reverses the odd flux residual about the reference profile. Averaging an affine estimator with its reflected counterpart removes this residual without increasing its worst-case squared loss, by convexity and symmetry of the noise. The even force has zero mean and independent noise.
+
+For clarity, the two reference signals follow by direct integration,
+\[
+ b_\ell(p)=d^2\left[\frac{\coth(p/2)}{2p}-\frac1{p^2}\right],\qquad
+ J_\ell(p)=-p\left[0.4+d\left(\frac1{1-e^{-p}}-\frac1p\right)\right].
+\]
+\subsection{A computable bias and variance bound}
+
+Set $U=10^{-4}$, $\sigma_*=0.005$, $\rho=\sigma/\sigma_*$, $S_F=0.18$ and $S_J=8$. In this appendix $v,u$ are sequences specified by
+\[
+ t_k/U=C_v x_k v_k,\qquad e_k/U=C_u x_k u_k,\qquad
+ C_v=\sqrt{8}\,da/U,\quad C_u=a^2/U .
+\]
+Since $h(0)=h(1)$, Parseval's identity yields
+\[
+ \tfrac12\sum_k\omega_k^2(c_k^2+b_k^2)=\|h'\|_2^2\le a^2 .
+\]
+It follows that $\|v\|_2\le1$, $u_k\ge0$ and $\sum_k u_k\le1$. Treating these two sets independently enlarges the parameter class. Define $z=(\beta/U,v,u)^{\mathsf T}$ by stacking its entries, $x=(x_k)_k$, $R(p)=(x_k r_k(p))_k$ as row vectors, and $f=U/(\sigma_* S_F)$, $j_*=-U/(2d\sigma_* S_J)$. The normalised observation and the two operators are
+\begin{equation}\label{des:operators}
+ \begin{aligned}
+ X_i&=\left(\frac{F_o-p_i b_\ell(p_i)}{\sigma_* S_F},
+            \frac{J_e-J_{\ell,e}(p_i)}{\sigma_* S_J}\right)^{\mathsf T},
+ &\mathbb E X_i&=A(p_i)z,\\
+ A(p)&=\begin{pmatrix}fp&fp C_vR(p)&fp C_uR(p)\\
+                 0&j_*p^2 C_vR(p)&0\end{pmatrix},
+ &T&=\begin{pmatrix}1&0&0\\0&C_v x&C_u x\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+Thus $UTz=(\beta,b_0-d^2/12)^{\mathsf T}$.
+
+Estimate $Tz$ by $c+\sum_i W_iX_i$ with $W_i$ of size $2\times2$, and set $E=T-\sum_iW_i A(p_i)$. Require $E_{\cdot,\beta}=0$ to reproduce the constant structural term exactly. For each row $j$, the range of $E_{jv}v$ is the interval of radius $\|E_{jv}\|_2$ about zero. The closure of the range of $E_{ju}u$ is the convex hull of zero and its individual coefficients, with endpoints
+\[
+ l_j=\min(0,\inf_k E_{ju,k}),\qquad h_j=\max(0,\sup_k E_{ju,k}).
+\]
+The optimal intercept and corresponding maximal absolute bias are $c_j=(l_j+h_j)/2$ and $B_j=\|E_{jv}\|_2+(h_j-l_j)/2$. Independence now gives
+\begin{equation}\label{des:risk}
+ \mathcal R\le\mathcal U,\qquad
+ \frac{\mathcal U^2}{U^2}=
+ \sum_{j=1}^2 B_j^2+
+ \rho^2\sum_i\left(\frac{\|W_{iF}\|_2^2}{n_i}
+                    +\frac{\|W_{iJ}\|_2^2}{m_i}\right).
+\end{equation}
+Here $W_{iF},W_{iJ}$ denote columns. An omitted channel has zero weight and contributes zero. The bound also allows distinct profiles to maximise the two biases. Each $B_j$ is nonnegative and convex, and the variance terms are perspectives of squared norms. This proves convexity for fixed candidate speeds and real-valued allocations.
+
+For $m_i=n_i$, Cauchy--Schwarz gives
+\[
+ \sum_i\frac{\|W_i\|_F^2}{n_i}
+ \ge\frac{(\sum_i\|W_i\|_F)^2}{N},\qquad
+ n_i=N\frac{\|W_i\|_F}{\sum_l\|W_l\|_F}
+ \quad\text{at equality},
+\]
+where $\|\cdot\|_F$ is the Frobenius norm. With $M<N$ flux readings, apply this result separately to $M$ simultaneous and $N-M$ force-only runs. Replicate force means at a common speed combine with weights proportional to their counts.
+
+\subsection{Spectral remainder for a feasible design}
+
+The optimisation uses finitely many modes. For fixed weights, re-evaluate the residual through mode $K'=4096$. In row $j$, let $q_1=0$, $q_2=1$ and define
+\[
+ L_e=q_j+f\sum_i |W_{i,jF}|p_i,\qquad
+ L_t=L_e+|j_*|\sum_i |W_{i,jJ}|p_i^2 .
+\]
+Since $r_k\le1$ and $\sum_{k>K'}k^{-4}\le 1/(3K'^3)$,
+\begin{equation}\label{des:tail}
+ \sum_{k>K'} E_{jv,k}^2\le
+ \frac{(C_v L_t)^2}{3(2\pi)^4 K'^3},\qquad
+ \sup_{k>K'}|E_{ju,k}|\le\frac{C_u L_e}{[2\pi(K'+1)]^2}.
+\end{equation}
+Add the first bound to the partial squared norm and include both signs of the second bound in the interval $[l_j,h_j]$ before centring. This gives a feasible intercept and an upper bound on the risk without a band limit on $g$.
+
+\subsection{A lower bound over the continuous speed interval}
+
+Take any two-row test matrix $Y$ of the same form as $T$, supported on finitely many modes. Write $(x)_+=\max(x,0)$ and set
+\[
+ \begin{aligned}
+ s_j&=\max\left\{\|Y_{jv}\|_2,\,2\sum_k(Y_{ju,k})_+,\,2\sum_k(-Y_{ju,k})_+\right\},\\
+ H(p)&=\|Y A(p)^{\mathsf T}\|_F .
+ \end{aligned}
+\]
+Splitting the positive and negative entries of $Y_{ju}$ gives
+$|\langle E_j,Y_j\rangle|\le s_j\|E_{jv}\|_2+s_j(h_j-l_j)/2=s_jB_j$.
+The structural column of $Y$ is unrestricted. For simultaneous readings,
+\[
+ |\langle T,Y\rangle|\le
+ \sum_j s_jB_j+
+ \left(\sum_i\frac{\|W_i\|_F^2}{n_i}\right)^{1/2}
+ \left(\sum_i n_iH(p_i)^2\right)^{1/2}.
+\]
+A further application of Cauchy--Schwarz gives
+\begin{equation}\label{des:dual}
+ \mathcal U\ge
+ \frac{U|\langle T,Y\rangle|}
+ {\left(\sum_j s_j^2+\rho^{-2}\sum_i n_i H(p_i)^2\right)^{1/2}} .
+\end{equation}
+With only $M$ flux readings the corresponding sensitivity sum is bounded by
+$M\sup H^2+(N-M)\sup\|YA_F^{\mathsf T}\|_2^2$, where $A_F$ is the force row. The test matrices may be obtained from multipliers for the residual equality. Validity of \eqref{des:dual} is independent of convergence of the solver.
+
+To bound a supremum between grid points of spacing $\Delta$, linearly interpolate the matrix $D=YA^{\mathsf T}$. The integral remainder on each segment and the triangle inequality give
+\begin{equation}\label{des:interp}
+ \sup\|D\|_F\le \max_{\mathrm{grid}}\|D\|_F+
+             \tfrac18\Delta^2\sup\|D''\|_F .
+\end{equation}
+With $C_k=C_v x_kY_{\cdot v,k}$ and $D_k=C_u x_kY_{\cdot u,k}$, differentiation gives $|(p r_k)''|\le6\sqrt{x_k}$ and $|(p^2 r_k)''|\le2$. The two column norms of $D''$ are bounded by $6f\sum_k\sqrt{x_k}\|C_k+D_k\|_2$ and $2|j_*|\sum_k\|C_k\|_2$, respectively.
+
+For $N=24$, let $n_L$ count runs in $[0,12]$ in absolute speed, and bound $H$ by $L_Y$ there and $G_Y$ on $[12,22]$. Pairing forces $n_L$ to be even, so either $n_L\ge20$ or $n_L\le18$. The sensitivity sum is at most $n_LL_Y^2+(24-n_L)G_Y^2$. Using a different $Y$ for each case, $L_Y<G_Y$ in the first and $L_Y>G_Y$ in the second, so this expression is maximal at 20 and 18, respectively. The argument permits any number of support points.
+
+For reproducibility, the two 148-mode test matrices are given in \texttt{dual.csv}. At $\Delta=0.001$ and $\rho=1$, the following values use \eqref{des:dual} for the class lower bound and \eqref{des:tail} for the candidate upper bound. The last two columns are in units of $10^{-5}$ and rounded outwards.
+\[
+\begin{array}{ccccc}
+ n_L & L_Y\ (\mathrm{approx.})&G_Y\ (\mathrm{approx.})&
+ \text{Lower bound}&\text{Upper bound}\\
+ \hline
+ \ge20&0.276063&0.334602&7.6256265&7.6256363\\
+ \le18&0.302982&0.228029&7.6495457&7.6495548
+\end{array}
+\]
+The relative gap for the 20 and 4 allocation is below $10^{-5}$ for the relaxed criterion. These are floating-point evaluations with analytic interpolation and tail bounds. A separate lower bound for $\mathcal R$ is needed.
+
+\section{Affine lower bounds on the physical profile class}\label{app:physical}
+
+\subsection{A finite family of admissible profiles}
+
+For $0\le r\le1/4$, set $f_r=1$ on $[r,r+1/4]$ in the left half of the interval and $f_r=-1$ elsewhere in that half. Reflect about the midpoint, and define $h_r(0)=0$, $h_r'=a f_r$. Symmetry and $\int f_r=0$ imply $h_r(1)=0$ and $h_r(1-s)=-h_r(s)$. Both $\ell\pm h_r$ are therefore admissible.
+
+For a general perturbation, integration by parts gives $b_k=2\int h'\cos(\omega_k s)\,ds/\omega_k$. Its linear contribution is
+\[
+ \sum_k t_k r_k(p)=-4d\int_0^1 h'(s)K_p(s)\,ds,\qquad
+ K_p(s)=\sum_{k\ge1}\frac{\cos(\omega_k s)}{\omega_k^2+p^2}.
+\]
+Taking cosine coefficients verifies
+\[
+ K_p(s)=\frac{\cosh(p(s-1/2))}{4p\sinh(p/2)}-\frac1{2p^2},\qquad
+ K_0(s)=\tfrac14(s^2-s+1/6).
+\]
+For $\ell-h_r$ this contribution is $T_r(p)=4da\int_0^1 f_rK_p\,ds$. Integrating the hyperbolic cosine over the two positive intervals yields
+\begin{equation}\label{des:witness}
+ \begin{aligned}
+ T_r(p)&=\frac{2da}{p^2}
+ \left[\frac{\cosh((3/8-r)p)}{\cosh(p/8)\cosh(p/4)}-1\right],\\
+ T_r(0)&=da\big[(3/8-r)^2-5/64\big].
+ \end{aligned}
+\end{equation}
+
+\subsection{Projection and comparison across designs}
+
+Take two independent symmetric signs $\xi,\eta$, and independently choose $I=1$ with probability $q$ or $I=2$ with probability $1-q$. Put
+\[
+ \beta=0.006+0.003\xi,\qquad
+ g=\ell-\eta h_{r_I},\qquad (r_1,r_2)=(r,0).
+\]
+Project the affine estimation errors onto the orthonormal variables
+$\xi,\eta\mathbf{1}_{I=1}/\sqrt q,\eta\mathbf{1}_{I=2}/\sqrt{1-q}$ in the parameter distribution. The intercept and quadratic terms are orthogonal to these variables. There is no cosine contribution to the flux because $h_{r_I}$ is antisymmetric. Define the row $z_*(p)=(0,\sqrt q\,T_r(p),\sqrt{1-q}\,T_0(p))$, where the subscript zero denotes the choice $r=0$. In units of the respective instrument ranges the projected response and the unscaled target are
+\[
+ D(p)=\begin{pmatrix}
+ p[(0.003,0,0)+z_*(p)]/S_F\\
+ -p^2 z_*(p)/(2d S_J)
+ \end{pmatrix},\qquad
+ H_0=\begin{pmatrix}
+ 0.003&0&0\\
+ 0&\sqrt q\,T_r(0)&\sqrt{1-q}\,T_0(0)
+ \end{pmatrix}.
+\]
+Here the first matrix is displayed by rows. For signed velocities stack the $D(p)$ to form $D_{\mathrm{all}}$. Independence leaves the noise contribution unchanged when projecting the deterministic error. For affine weights $W$ the maximum squared risk dominates the prior average, which in turn dominates
+$\|H_0-WD_{\mathrm{all}}\|_F^2+\sigma^2\|W\|_F^2$.
+Completing the square in $W$ gives
+\begin{equation}\label{des:affine}
+ \mathcal R^2\ge\operatorname{tr}(H_0 M^{-1}H_0^{\mathsf T}),\qquad
+ M=I_3+\sigma^{-2}D_{\mathrm{all}}^{\mathsf T}D_{\mathrm{all}} .
+\end{equation}
+This bound allows biased affine estimators of all raw measurements.
+
+For the reference design, $r=0.03965$, $q=0.9405$ give $\mathcal R\ge9.05099\times10^{-5}$. For any choice of $N$ speeds, apply Cauchy--Schwarz to $H_0 M^{-1/2}$ and $M^{1/2}Y_0$ with an arbitrary $3\times2$ matrix $Y_0$. Then
+\[
+ \mathcal R\ge
+ \frac{|\operatorname{tr}(H_0Y_0)|}
+ {\sqrt{\|Y_0\|_F^2+N\sigma^{-2}\sup_{|p|\le22}\|D(p)Y_0\|_F^2}} .
+\]
+Choose $r=0.05276739$, $q=0.72247099$ and $Y_0=M_*^{-1}H_0^{\mathsf T}$. Construct $M_*$ from \eqref{des:affine} by weighting $D^{\mathsf T}D$ at $5.439546$ and $22$ with counts $24(0.79992609)$ and $24(0.20007391)$. The fractional counts only specify the test matrix. Since $|t_k|\le4da x_k$ and $\sum_k x_k=1/24$, the derivative bounds used in \eqref{des:interp} give
+\[
+ \sup_p\|(D(p)Y_0)''\|_F\le
+ \frac{da}{6}\sqrt{\left(\frac{6}{2\pi S_F}\right)^2+
+                    \left(\frac{2}{2d S_J}\right)^2}
+ \,\|(Y_0)_{2:3,\cdot}\|_F ,
+\]
+where the submatrix consists of the last two rows. Equation \eqref{des:interp} at spacing $0.001$ gives $\mathcal R\ge6.98498\times10^{-5}$ for $N=24$, $\sigma=0.005$. The force row changes sign under velocity reversal, so neither affine lower bound requires pairing.

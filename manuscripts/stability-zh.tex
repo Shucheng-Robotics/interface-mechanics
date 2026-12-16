@@ -1,0 +1,212 @@
+\section{连续速度区间上的最优稳定性界}\label{app:stability}
+下文在剖面明确时简记 $Y_g$ 为 $Y$。
+
+本附录证明定理~\ref{thm:rates}。令 $\Delta$ 表示两组允许模型之差。以下的正常数 $C,C_P$ 均与噪声、逼近阶数和频率指标无关，其值可随行改变。两个原始观测量满足
+\begin{equation}\label{st:data}
+  \|\Delta F\|_{\infty,[-P,P]}\le S_F\epsilon,\qquad
+  \|\Delta J\|_{\infty,[-P,P]}\le S_J\epsilon .
+\end{equation}
+记 $q=p^2$，$d_k=\omega_k^2$，$x_k=1/d_k$，$\omega_k=2\pi k$，$r_k(p)=(1+q x_k)^{-1}$。取 $\ell(s)=0.4+ds$，$d=0.1$。余项 $h=g-\ell$ 的均值和两个端值均为零，且 $\|h'\|_\infty\le a=0.05$。令 $L=\log(1/\epsilon)$，$K=L/\log L$。若 $n\sim cK$ 且 $c>0$ 固定，则 $n\log n=(c+o(1))L$。所有渐近结论均针对固定的 $P>0$，令 $\epsilon\downarrow0$。
+
+\subsection{零速总阻力}
+
+\paragraph{上界。}
+令 $Z_c(p)=\int_0^1 e^{p(s-1/2)}\,ds$。直接积分可得
+\[
+  \int_0^1e^{p(s-1/2)}\cos(\omega_k s)\,ds
+  = Z_c(p)\frac{q}{q+d_k}.
+\]
+记 $e_k=2|g_k|^2$，则力差可写成
+\begin{equation}\label{st:entire}
+G(p)=Z_c(p)\Delta F(p)
+=p\int_0^1e^{p(s-1/2)}
+  \left[\Delta\beta+\sum_{k\ge1}\Delta e_k(1-\cos(\omega_k s))\right]ds .
+\end{equation}
+由 Parseval 恒等式，方括号内的函数一致有界。将 $G$ 在零点展开至 $N$ 次，所得多项式 $Q_N$ 满足
+\[
+  \|G-Q_N\|_{\infty,[-P,P]}\le C_P(P/2)^N/N!,
+  \qquad Q_N'(0)=G'(0)=\Delta B_0 .
+\]
+取奇数 $N\sim2K$。由 Stirling 公式和式~\eqref{st:data} 得 $\|Q_N\|_{\infty,[-P,P]}\le C_P\epsilon$。为估计其导数，选取插值点 $p_j=P\cos(j\pi/N)$，$0\le j\le N$。多项式 $W(p)=\prod_j(p-p_j)$ 为偶函数，故 Lagrange 基函数满足
+\[
+  L_j'(0)=-\frac{W(0)}{p_j^2W'(p_j)},\qquad
+  \sum_{j=0}^{N}|L'_j(0)|
+     =\left|\sum_{j=0}^{N}(-1)^jL'_j(0)\right|=\frac{N}{P}.
+\]
+求和式中的第一个等号来自 $W'(p_j)$ 的符号交替，第二个等号来自对 $T_N(p/P)$ 的插值，其中 $T_N(\cos\theta)=\cos(N\theta)$。再对 $Q_N$ 用同一插值公式，即得 $|\Delta B_0|\le C_P\epsilon K$。
+
+\paragraph{下界。}
+达到这一阶的力扰动还须与通量约束相容。取 $n=\lfloor K/3\rfloor$，$S=\{n+1,\ldots,3n\}$。本段的频率求和及乘积均限于 $S$。令
+\[
+ \frac{q^{2n-2}}{\prod_k(q+d_k)}
+       =\sum_k\frac{u_k^0}{q+d_k},\qquad
+ u_k^0=\frac{(-d_k)^{2n-2}}{\prod_{j\ne k}(d_j-d_k)} .
+\]
+在无穷远处比较 $q^{-1}$ 的系数可得 $\sum u_k^0=0$。取 $u_k=\rho u_k^0$，用 $\sum_k\omega_k|u_k|=a/5$ 确定 $\rho>0$。令 $\delta=S_F\epsilon$，再作部分分式展开
+\begin{equation}\label{st:total}
+\begin{aligned}
+D(q)&=\frac{\delta T_{2n-1}(p/P)}
+              {p\prod_k(1+q/d_k)}
+       =\sum_k \frac{\alpha_k}{1+q/d_k},\\
+\alpha_k&=\frac{\delta T_{2n-1}(i\sqrt{d_k}/P)}
+ {i\sqrt{d_k}\prod_{j\ne k}(1-d_k/d_j)} .
+\end{aligned}
+\end{equation}
+因 $T_{2n-1}(p/P)/p$ 是关于 $q$ 的实系数多项式，$\alpha_k$ 均为实数。令 $v_k=\alpha_k/(2u_k)$，取 $\beta_\pm=0.006$ 以及
+\[
+ g_\pm(s)=\ell(s)+\sum_k(v_k\pm u_k)\cos(\omega_k s)
+                     -\left(\sum_k v_k\right)\cos(2\pi s).
+\]
+
+末项使两端的规定值保持不变，余弦项的均值均为零。为核对斜率，设 $k$ 是 $S$ 中的第 $j$ 个频率。由 $cn|i-k|\le|d_i-d_k|\le Cn|i-k|$ 可知，分母 $\prod_{i\ne k}|d_i-d_k|$ 的下界和上界分别为
+\[
+ (cn)^{2n-1}(j-1)!(2n-j)!
+ \quad\text{与}\quad
+ (Cn)^{2n-1}(j-1)!(2n-j)! .
+\]
+利用 $(j-1)!(2n-j)!=(2n-1)!/\binom{2n-1}{j-1}$ 和 $d_k\asymp n^2$，得 $n^{-2}e^{-Cn}\le|u_k^0|\le n^{-2}e^{Cn}$，$\rho\le e^{Cn}$，$|u_k|\ge e^{-Cn}$，且 $\prod_{j\ne k}|1-d_k/d_j|\ge e^{-Cn}$。由 Chebyshev 递推关系，$|T_{2n-1}(i\sqrt{d_k}/P)|\le(C_P n)^{2n-1}$。因此
+\[
+ \sum_k(\omega_k+2\pi)|v_k|
+ \le \epsilon\exp(2n\log n+C_P n)=\epsilon^{1/3+o(1)}.
+\]
+故对充分小的 $\epsilon$，有 $\|g_\pm'-d\|_\infty\le a$。
+
+斜坡 $\ell$ 的非零阶 Fourier 系数为纯虚数，故叠加振幅为 $c_k$ 的余弦后，$b_g$ 和 $Y$ 的增量分别为 $c_k^2r_k(p)/2$ 和 $c_k q/(q+d_k)$。对两剖面取差得
+\[
+ \Delta B=D(q),\qquad
+ \Delta Y=2\sum_k\frac{q u_k}{q+d_k}
+         =\frac{2\rho q^{2n-1}}{\prod_k(q+d_k)}.
+\]
+于是 $\|\Delta F\|_\infty\le\delta$，$\|\Delta J\|_\infty\le\exp(-4n\log n+C_Pn)=o(\epsilon)$。在零速处，式~\eqref{st:total} 给出 $|\Delta B_0|=\delta(2n-1)/P$。由此得到 $\Omega_{B_0}(\epsilon)\asymp\epsilon K$。
+
+\subsection{结构阻力与扩散阻力}
+
+\paragraph{上界。}
+斜坡 $\ell$ 的正弦振幅为 $-2d/\omega_k$。单位正弦和余弦对 $Y$ 的贡献分别为 $-p\omega_k/(q+d_k)$ 和 $q/(q+d_k)$。记 $Y_h=Y_g-Y_\ell$。以下组合消去了 $\ell$ 与 $h$ 的交叉项
+\begin{equation}\label{st:separate}
+ \mathcal B(p)=B(p)-b_\ell(p)-\frac{d}{p}\big[Y_h(p)-Y_h(-p)\big]
+ =\beta+\sum_{k\ge1}\frac{E_k}{1+q x_k},
+ \quad E_k=2|h_k|^2 .
+\end{equation}
+当 $P/2\le p\le P$ 时，式~\eqref{st:data} 保证 $|\Delta\mathcal B|\le C_P\epsilon$。由 $h(0)=h(1)$ 及 Parseval 恒等式得 $\sum E_k/x_k=\|h'\|_2^2\le a^2$。若直接对 $g$ 使用这一导数恒等式，将漏掉周期延拓产生的端点跳跃。
+
+取 $[P^2/4,P^2]$ 上含两端点的 $2m$ 个等距节点 $q_i$，令 $D=x_{m+1}$。定义
+\begin{equation}\label{st:filter}
+\begin{aligned}
+ Q(x)&=\prod_{k=1}^m(1-x/x_k)\,
+    \frac{1-T_m(1-2x/D)}{2m^2x/D},\\
+ H(x)&=\frac{Q(x)}{\prod_{i=1}^{2m}(1+q_i x)}
+      =\sum_{i=1}^{2m}\frac{w_i}{1+q_i x},\qquad
+ w_i=\frac{Q(-1/q_i)}{\prod_{j\ne i}(1-q_j/q_i)} .
+\end{aligned}
+\end{equation}
+分子次数至多为 $2m-1$。由 $T_m'(1)=m^2$ 得 $Q(0)=1$，故 $\sum w_i=1$。前 $m$ 个谱点为 $H$ 的零点。若 $k>m$，则 $x_k\le D$，对每个 $j\le m$ 均有 $1-x_k/x_j\in[0,1]$，且 $|T_m(1-2x_k/D)|\le1$。因此
+\[
+ 0\le x_k H(x_k)\le D/m^2,\qquad
+ 0\le\sum_i w_i\mathcal B(\sqrt{q_i})-\beta
+    =\sum_{k>m}E_k H(x_k)\le a^2D/m^2 .
+\]
+最后的上界为 $O(m^{-4})$。为估计噪声放大，注意 $j\ne i$ 时 $|1-q_j/q_i|\ge c/m$，$k\le m$ 时 $1+1/(q_i x_k)\le C_Pm^2$。由 $T_m$ 的递推关系得 $|T_m(1+2/(q_iD))|\le(C_Pm^2)^m$，故当 $m\ge2$ 时 $\sum_i|w_i|\le\exp(C_Pm\log m)$。对两模型取差得
+\[
+ |\Delta\beta|\le C m^{-4}+ C_P\epsilon\exp(C_Pm\log m).
+\]
+取 $m=\lfloor cK\rfloor$，令 $c>0$ 充分小，则第二项为 $O(\epsilon^{1/2})$，从而 $\beta$ 的误差上界为 $C_PK^{-4}$。由 $b_0=B_0-\beta$ 和 $\epsilon K=o(K^{-4})$ 得 $b_0$ 的同阶上界。
+
+\paragraph{下界。}
+下面改变高频扩散贡献，使其在观测区间内接近常数，再由结构阻力的变化抵消这一常数。取 $n=\lceil K\rceil$，$M=4n^2$，$N=n+2$，选取互异频率
+\[
+ k_j=\lfloor M/j\rfloor\quad (1\le j\le n),\qquad
+ k_{n+1}=2M,\qquad k_{n+2}=3M .
+\]
+记 $X_j=x_{k_j}$，$\xi_j=(2\pi M)^2X_j$。以 $N$ 个 $X_j$ 为节点在零点插值，Lagrange 权重满足
+\[
+ \lambda_j=\prod_{i\ne j}\frac{X_i}{X_i-X_j}
+           =\prod_{i\ne j}\frac{k_j^2}{k_j^2-k_i^2},\qquad
+ \sum_j\lambda_j=1,\qquad \sum_j\lambda_j\xi_j=0.
+\]
+由部分分式分解得
+\begin{equation}\label{st:interp}
+ \sum_{j=1}^N\frac{\lambda_j}{1+qX_j}=1-E(q),
+ \qquad E(q)=\prod_{j=1}^N\frac{qX_j}{1+qX_j}.
+\end{equation}
+将等号两边同乘 $\prod_i(1+qX_i)$，所得两个多项式次数至多为 $N-1$，在全部 $q=-1/X_j$ 处取值相等。
+
+为控制斜率，先证 $j\le n$ 时 $|\lambda_j|\le Cj^{-4}$，且末两个权重一致有界。暂时去掉末两个节点，以 $\nu_j=M/j$ 代替 $k_j$，此时相应权重的绝对值为
+\[
+ \prod_{\substack{i\le n\\i\ne j}}\frac{i^2}{|i^2-j^2|}
+ =\frac{2(n!)^2}{(n-j)!(n+j)!}
+ =2\prod_{i=1}^j\left(1-\frac{2i-1}{n+i}\right)
+ \le 2e^{-j^2/(2n)} .
+\]
+向下取整使 $\nu_i-\nu_j$ 的变化不超过 1，使 $\nu_i+\nu_j$ 的变化不超过 2。由于 $|\nu_i-\nu_j|=M|i-j|/(ij)\ge4|i-j|$，将平方差分解后可用 $|\log(1+t)|\le2|t|$（$|t|\le1/2$）。取整后与取整前权重绝对值之比的对数至多为
+\[
+ C\left(\frac{nj}{M}+
+   \sum_{\substack{i\le n\\i\ne j}}
+       \left[\frac{ij}{M|i-j|}+\frac nM\right]\right)
+ \le C\left(1+\frac{j^2\log(en)}{n^2}\right).
+\]
+末步用到 $i\le j+|i-j|$。对充分大的 $n$，含 $j^2$ 的正项被 $-j^2/(2n)$ 抵消。恢复两个辅助节点后，各多出一个不超过 $Cj^{-2}$ 的因子。对任一辅助节点 $k_b$，由 $k_i/k_b\le1/(2i)$ 知前 $n$ 个节点的乘积至多为 $\exp(C\sum_{i=1}^n i^{-2})$，剩余因子为常数。权重估计得证。
+
+取充分小的固定常数 $\kappa>0$，令 $A=\kappa/n^2$，构造
+\begin{equation}\label{st:pair}
+\begin{aligned}
+ g_\pm(s)&=\ell(s)+A\sum_{j=1}^N
+  \big[(\xi_j^{-1}\pm\lambda_j\xi_j)\cos(\omega_{k_j}s)
+                 -\xi_j^{-1}\cos(2\pi s)\big],\\
+ \beta_\pm&=0.006\mp A^2 .
+\end{aligned}
+\end{equation}
+由 $\sum_j\lambda_j\xi_j=0$ 可知端点不变，各余弦也不改变均值。对 $j\le n$ 有 $\xi_j\asymp j^2$ 及 $\xi_j^{-1}+|\lambda_j|\xi_j\le Cj^{-2}$，故包括辅助节点在内的斜率扰动至多为 $CA(M\sum_{j=1}^n j^{-3}+M+1)\le C\kappa$。两模型满足斜率和结构阻力的约束。
+
+频率 $k_j$ 处的余弦振幅平方差为 $4A^2\lambda_j$。由式~\eqref{st:interp} 和 $\sum_j\lambda_j\xi_j=0$ 得
+\begin{align*}
+ \Delta b_g(p)&=2A^2[1-E(q)],\qquad \Delta B(p)=-2A^2 E(q),\\
+ \Delta Y(p)&=-2A\sum_j\frac{\lambda_j\xi_j}{1+qX_j}
+             =-2A(2\pi M)^2 E(q)/q .
+\end{align*}
+末式在 $q=0$ 处取连续延拓。由 $\max_j X_j\le C/n^2$ 知整个区间上 $E(q)$ 和 $E(q)/q$ 均不超过 $C_P(C_P/n^2)^{N-1}$。计入多项式因子后，两通道的原始数据差仍至多为 $\exp(-2n\log n+O_P(n))=o(\epsilon)$。此时 $|\Delta\beta|=|\Delta b_0|=2\kappa^2n^{-4}$，且 $\Delta B_0=0$。从而两种分项阻力均达到与上界同阶的下界。
+
+\subsection{平衡浓度剖面}
+
+\paragraph{上界。}
+令 $f=g_1-g_2$，$R=\|f\|_2$，$p_j=P/2+jP/(2n)$，其中 $0\le j\le n$。由于 $p_j\ge P/2$，式~\eqref{st:data} 的通量约束给出 $|\int_0^1e^{p_js}f(s)\,ds|\le C_P\epsilon$。作变换
+\[
+  z=e^{Ps/(2n)},\qquad x=\frac{z-1}{e^{P/(2n)}-1}.
+\]
+映射 $s\mapsto x$ 及其逆映射在 $[0,1]$ 上具有一致的 Lipschitz 界。存在次数至多为 $n$ 的多项式 $Q_n$，满足
+\begin{equation}\label{st:poly}
+ \|f(s)-Q_n(x(s))\|_\infty\le C_P/n,\qquad
+ Q_n(x(s))=\sum_{j=0}^{n} c_j z^j,\qquad
+ \sum_{j=0}^n |c_j|\le(C_P n)^n.
+\end{equation}
+
+为证明式~\eqref{st:poly}，置 $x=(1+\cos t)/2$。取 $m=\lfloor n/2\rfloor+1$，将偶周期函数 $f(s(x(t)))$ 与积分归一化的核 $[\sin(mt/2)/\sin(t/2)]^4$ 卷积。归一化前，该核在 $[-\pi,\pi]$ 上不超过 $C\min(m^4,|t|^{-4})$，在 $|t|\le1/m$ 上不低于 $cm^4$，故其积分为 $m^3$ 阶，一阶绝对矩为 $O(m^2)$。由 Lipschitz 界得卷积误差为 $O_P(m^{-1})$。卷积结果为次数至多 $2m-2$ 的偶三角多项式，因而可写成 $Q_n(x)$。由余弦正交性，基底 $T_j(2x-1)$ 下的各展开系数均不超过 $2\|Q_n\|_\infty$。由递推关系，$T_j(2x-1)$ 的幂系数绝对值之和至多为 $7^j$。代入 $x=(z-1)/(e^{P/(2n)}-1)$ 后，每个基函数的系数绝对值之和至多再乘 $(C_Pn)^j$，式~\eqref{st:poly} 得证。
+
+将一个因子 $f$ 分解为逼近多项式与余项，得
+\[
+ R^2\le\int_0^1e^{Ps/2}f(s)^2\,ds
+ \le C_P R/n+
+ \sum_{j=0}^{n}|c_j|\left|\int_0^1e^{p_js}f(s)\,ds\right|
+ \le C_P R/n+C_P\epsilon(C_Pn)^n .
+\]
+取 $n=\lfloor K/2\rfloor$，末项为 $\epsilon^{1/2+o(1)}$，解此二次不等式即得 $R\le C_P/K$。
+
+\paragraph{下界。}
+取偶数 $n\sim2K$，置 $t=2s-1$，定义
+\[
+ w_n(s)=\frac{(1-t^2)^{3/2}T_n(t)}{2(n+3)},\qquad
+ g_\pm=\ell\pm a w_n,\qquad\beta_\pm=0.006 .
+\]
+扰动在两端为零，关于 $s=1/2$ 对称，且 $|w_n'|\le[3|t|\sqrt{1-t^2}+n(1-t^2)]/(n+3)\le1$。令 $t=\cos\theta$，则 $\int_0^1s^j w_n(s)\,ds$ 正比于 $(1+\cos\theta)^j\sin^4\theta$ 的第 $n$ 阶余弦系数。包括均值在内，所有 $j<n-4$ 阶矩均为零。此外，
+\[
+ \|w_n\|_2^2=
+ \frac{1}{8(n+3)^2}\int_0^\pi\sin^7\theta\,\cos^2(n\theta)\,d\theta
+ \asymp n^{-2}.
+\]
+这是因为将 $2\cos^2(n\theta)$ 写成 $1+\cos(2n\theta)$ 后，分部积分给出振荡项的积分为 $O(1/n)$。由对称性，$w_n$ 的 Fourier 系数为实数，两剖面在所有速度下产生完全相同的力。将 $e^{p(s-1/2)}$ 展开到 $n-5$ 次，利用低阶矩消失和 $Z_c(p)\ge1$，得到
+\[
+ \|\Delta J\|_{\infty,[-P,P]}
+ \le\frac{aP}{n+3}\, e^{P/2}
+       \frac{(P/2)^{n-4}}{(n-4)!}=o(\epsilon).
+\]
+因此式~\eqref{st:data} 的两个约束同时成立，而 $\|\Delta g\|_2=2a\|w_n\|_2\ge c/K$，最后一个下界得证。

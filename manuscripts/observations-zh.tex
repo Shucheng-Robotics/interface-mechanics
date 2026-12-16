@@ -1,0 +1,30 @@
+\section{完整曲线的唯一性与有限测点的非唯一性}\label{app:unique}
+
+\subsection{在具有有限聚点的速度集上观测}
+
+对 $g\in L^2(0,1)$，式~\eqref{eq:force} 的级数在避开 $\{\pm i\omega_k\}_{k\ge1}$ 的复平面紧集上局部一致绝对收敛。事实上，尾项的有理因子在每个这样的紧集上一致有界，而 $\sum |g_k|^2$ 收敛。若两个模型的力在一组具有有限聚点的互异非零实速度上相同，割线阻力的亚纯延拓由恒等定理相同。其在 $i\omega_k$ 的留数为 $-i\omega_k |g_k|^2$。比较留数可知所有非零 Fourier 模的幅值相同。再沿实轴令 $p\to\infty$，由控制收敛定理知两者的 $\beta$ 相同。反向结论由式~\eqref{eq:force} 直接得到。这里取的是解析延拓的高速极限，证明不要求在无穷大速度处实际测量。
+
+对于通量，观测相同意味着整函数 $\int_0^1 e^{ps}\Delta g(s)\,ds$ 在该速度集上为零。因此在零点的所有阶导数均为零，多项式在 $L^2(0,1)$ 中的稠密性给出 $\Delta g=0$ 几乎处处成立。例如，$\ell\pm0.0026[\cos(2\pi s)-\cos(4\pi s)]$ 均在允许的剖面类内。斜坡的非零 Fourier 系数为纯虚数，扰动的系数为实数。在相同 $\beta$ 下，所有速度处的力完全相同，而每个非零实速度处的通量均不同。
+
+\subsection{对任意固定有限布点构造双解}
+
+令 $x=(p/2\pi)^2$，$x_i>0$ 是所测速度对应的 $m$ 个互异取值。选取 $m+2$ 个互异正整数 $k$，记 $D_k=k^2$，作部分分式分解
+\begin{equation}
+ H(x)=\frac{\prod_{i=1}^{m}(x-x_i)}{\prod_k(x+D_k)}
+     =\sum_k\frac{u_k}{x+D_k},\qquad
+ u_k=\frac{\prod_i(-D_k-x_i)}{\prod_{l\ne k}(D_l-D_k)} .
+\end{equation}
+比较无穷远展开得 $\sum u_k=0$、$\sum D_k u_k=-1$。取 $c>0$ 使 $cH(0)\ne1$，令 $M_f$ 为 $D_k+c/D_k$ 的算术平均，$f_k=D_k+c/D_k-M_f$。定义
+\begin{equation}
+ g_\pm=\ell+\sum_k(\tau f_k\pm\alpha u_k)\cos(2\pi k s),
+ \qquad \beta_\pm=0.006\pm\alpha\tau .
+\end{equation}
+两个系数列各自的和均为零，故端点和均值不变。由于求和项数有限，取充分小的正数 $\alpha,\tau$ 即可满足式~\eqref{eq:class}。第 $k$ 个余弦模式对 $Y_g$ 的贡献为 $x/(x+D_k)$。结合式~\eqref{eq:force} 得
+\begin{equation}
+ \begin{aligned}
+ \Delta Y_g&=2\alpha xH(x),\\
+ \Delta B&=2\alpha\tau\left(1+\sum_k\frac{D_k f_k u_k}{x+D_k}\right)
+          =2\alpha\tau(x^2+M_f x+c)H(x).
+ \end{aligned}
+\end{equation}
+末步用了 $D_k f_k/(x+D_k)=D_k-x-M_f+(x^2+M_fx+c)/(x+D_k)$。在所有测点上力与通量均相同，零速的两个原始读数也都为零。但 $\Delta\beta=2\alpha\tau$、$\Delta B_0=2\alpha\tau cH(0)$ 和 $\Delta b_0=2\alpha\tau[cH(0)-1]$ 均非零。这证明了每一组固定有限布点都存在歧义，其大小依赖具体的测点配置。

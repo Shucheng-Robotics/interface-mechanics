@@ -1,0 +1,28 @@
+\section{Uniqueness for exact curves and non-uniqueness for finite data}\label{app:unique}
+
+\subsection{Observations on a set with a finite accumulation point}
+For $g\in L^2(0,1)$, the series in (\ref{eq:force}) converges normally on compact subsets of the complex plane that exclude $\{\pm i\omega_k\}_{k\ge1}$. Indeed, the rational factors in the tail are uniformly bounded there and $\sum |g_k|^2$ converges. If two forces agree on a set of distinct nonzero real velocities with a finite accumulation point, their secant resistances have the same meromorphic continuation. The residue at $i\omega_k$ is $-i\omega_k |g_k|^2$. The residues therefore give equality of all nonzero Fourier magnitudes. Dominated convergence along the real axis as $p\to\infty$ yields equality of $\beta$. Conversely these data imply equality of the forces. This proof uses the high-speed limit of the analytic continuation and does not require a physical measurement at infinite velocity.
+
+For the flux, equality implies that the entire function $\int_0^1 e^{ps}\Delta g(s)\,ds$ vanishes on the observation set. All its derivatives at zero vanish. Density of the polynomials in $L^2(0,1)$ gives $\Delta g=0$ almost everywhere. For example, $\ell\pm0.0026[\cos(2\pi s)-\cos(4\pi s)]$ are both in the profile class. The nonzero Fourier coefficients of the ramp are purely imaginary and those of the perturbation are real. The forces therefore coincide at all velocities for the same $\beta$, while the fluxes differ at every nonzero real velocity.
+
+\subsection{A pair for any fixed finite layout}
+Let $x=(p/2\pi)^2$ and let $x_i>0$ be the $m$ distinct sampled values. Choose $m+2$ distinct positive integers $k$, put $D_k=k^2$ and form
+\begin{equation}
+ H(x)=\frac{\prod_{i=1}^{m}(x-x_i)}{\prod_k(x+D_k)}
+     =\sum_k\frac{u_k}{x+D_k},\qquad
+ u_k=\frac{\prod_i(-D_k-x_i)}{\prod_{l\ne k}(D_l-D_k)} .
+\end{equation}
+Expansion at infinity gives $\sum u_k=0$ and $\sum D_k u_k=-1$. Choose $c>0$ with $cH(0)\ne1$, let $M_f$ be the arithmetic mean of $D_k+c/D_k$ and set $f_k=D_k+c/D_k-M_f$. Define
+\begin{equation}
+ g_\pm=\ell+\sum_k(\tau f_k\pm\alpha u_k)\cos(2\pi k s),
+ \qquad \beta_\pm=0.006\pm\alpha\tau.
+\end{equation}
+Both coefficient sequences sum to zero. The means and endpoints are fixed, and sufficiently small positive $\alpha,\tau$ satisfy (\ref{eq:class}) since the sums are finite. A cosine of frequency $k$ contributes $x/(x+D_k)$ to $Y_g$. By (\ref{eq:force}),
+\begin{equation}
+ \begin{aligned}
+ \Delta Y_g&=2\alpha xH(x),\\
+ \Delta B&=2\alpha\tau\left(1+\sum_k\frac{D_k f_k u_k}{x+D_k}\right)
+          =2\alpha\tau(x^2+M_f x+c)H(x).
+ \end{aligned}
+\end{equation}
+For the last equality use $D_k f_k/(x+D_k)=D_k-x-M_f+(x^2+M_fx+c)/(x+D_k)$. All sampled forces and fluxes agree, including the trivial raw observations at zero. Nevertheless $\Delta\beta=2\alpha\tau$, $\Delta B_0=2\alpha\tau cH(0)$ and $\Delta b_0=2\alpha\tau[cH(0)-1]$ are nonzero. The result establishes an ambiguity for each fixed layout. Its magnitude can depend strongly on that layout.

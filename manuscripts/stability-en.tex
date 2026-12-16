@@ -1,0 +1,219 @@
+\section{Sharp stability bounds on a continuous velocity interval}\label{app:stability}
+We abbreviate $Y_g$ to $Y$ when the profile is clear.
+
+We prove Theorem~\ref{thm:rates} for the two raw observables. Write $\Delta$ for the difference between two admissible models. Throughout this appendix,
+$C$ and $C_P$ denote positive constants independent of the noise level and of the polynomial or frequency indices. We impose
+\begin{equation}\label{st:data}
+  \|\Delta F\|_{\infty,[-P,P]}\le S_F\epsilon,\qquad
+  \|\Delta J\|_{\infty,[-P,P]}\le S_J\epsilon .
+\end{equation}
+Set $q=p^2$, $d_k=\omega_k^2$, $x_k=1/d_k$, $\omega_k=2\pi k$, and $r_k(p)=(1+q x_k)^{-1}$. Recall that $\ell(s)=0.4+ds$, $d=0.1$, and $h=g-\ell$ has zero mean and vanishes at both ends, with $\|h'\|_\infty\le a=0.05$. We use $L=\log(1/\epsilon)$ and $K=L/\log L$. For $n\sim cK$ with fixed $c>0$ we have $n\log n=(c+o(1))L$. All asymptotic statements refer to $\epsilon\downarrow0$ at fixed $P>0$.
+
+\subsection{The zero-speed total resistance}
+
+\paragraph{Upper bound.}
+Let $Z_c(p)=\int_0^1 e^{p(s-1/2)}\,ds$. Direct integration gives
+\[
+  \int_0^1e^{p(s-1/2)}\cos(\omega_k s)\,ds
+  = Z_c(p)\frac{q}{q+d_k}.
+\]
+Hence, with $e_k=2|g_k|^2$, the force difference admits the representation
+\begin{equation}\label{st:entire}
+G(p)=Z_c(p)\Delta F(p)
+=p\int_0^1e^{p(s-1/2)}
+  \left[\Delta\beta+\sum_{k\ge1}\Delta e_k(1-\cos(\omega_k s))\right]ds .
+\end{equation}
+The bracket is uniformly bounded by Parseval's identity. The degree-$N$ Taylor polynomial $Q_N$ of $G$ at zero therefore satisfies
+\[
+  \|G-Q_N\|_{\infty,[-P,P]}\le C_P(P/2)^N/N!,
+  \qquad Q_N'(0)=G'(0)=\Delta B_0 .
+\]
+Choose an odd $N\sim2K$. By Stirling's formula and \eqref{st:data}, $\|Q_N\|_{\infty,[-P,P]}\le C_P\epsilon$. To bound its derivative, interpolate at $p_j=P\cos(j\pi/N)$, $0\le j\le N$. The polynomial $W(p)=\prod_j(p-p_j)$ is even, so the Lagrange basis functions satisfy
+\[
+  L_j'(0)=-\frac{W(0)}{p_j^2W'(p_j)},\qquad
+  \sum_{j=0}^{N}|L'_j(0)|
+     =\left|\sum_{j=0}^{N}(-1)^jL'_j(0)\right|=\frac{N}{P}.
+\]
+The first equality for the sum follows from the alternating signs of $W'(p_j)$. The second follows by interpolating $T_N(p/P)$, where $T_N(\cos\theta)=\cos(N\theta)$. Applying the same interpolation formula to $Q_N$ yields $|\Delta B_0|\le C_P\epsilon K$.
+
+\paragraph{Lower bound.}
+The force perturbation used to attain this order must also be compatible with the flux data. Take $n=\lfloor K/3\rfloor$, $S=\{n+1,\ldots,3n\}$, and restrict frequency sums and products in this paragraph to $S$. Define
+\[
+ \frac{q^{2n-2}}{\prod_k(q+d_k)}
+       =\sum_k\frac{u_k^0}{q+d_k},\qquad
+ u_k^0=\frac{(-d_k)^{2n-2}}{\prod_{j\ne k}(d_j-d_k)} .
+\]
+The coefficient of $q^{-1}$ at infinity vanishes, so $\sum u_k^0=0$. Choose $u_k=\rho u_k^0$ with $\rho>0$ such that $\sum_k\omega_k|u_k|=a/5$. With $\delta=S_F\epsilon$, introduce a second partial fraction expansion
+\begin{equation}\label{st:total}
+\begin{aligned}
+D(q)&=\frac{\delta T_{2n-1}(p/P)}
+              {p\prod_k(1+q/d_k)}
+       =\sum_k \frac{\alpha_k}{1+q/d_k},\\
+\alpha_k&=\frac{\delta T_{2n-1}(i\sqrt{d_k}/P)}
+ {i\sqrt{d_k}\prod_{j\ne k}(1-d_k/d_j)} .
+\end{aligned}
+\end{equation}
+The quotient $T_{2n-1}(p/P)/p$ is a real polynomial in $q$, so all $\alpha_k$ are real. Put $v_k=\alpha_k/(2u_k)$ and set $\beta_\pm=0.006$,
+\[
+ g_\pm(s)=\ell(s)+\sum_k(v_k\pm u_k)\cos(\omega_k s)
+                     -\left(\sum_k v_k\right)\cos(2\pi s).
+\]
+
+The last term fixes both endpoints and all cosines have zero mean. To verify the slope bound, let $k$ be the $j$th member of $S$. Each $|d_i-d_k|$ lies between $cn|i-k|$ and $Cn|i-k|$. The product of these distances thus lies between
+\[
+ (cn)^{2n-1}(j-1)!(2n-j)!
+ \quad\text{and}\quad
+ (Cn)^{2n-1}(j-1)!(2n-j)! .
+\]
+Using $(j-1)!(2n-j)!=(2n-1)!/\binom{2n-1}{j-1}$ and $d_k\asymp n^2$, we obtain $n^{-2}e^{-Cn}\le|u_k^0|\le n^{-2}e^{Cn}$, $\rho\le e^{Cn}$, $|u_k|\ge e^{-Cn}$ and $\prod_{j\ne k}|1-d_k/d_j|\ge e^{-Cn}$. The Chebyshev recurrence gives $|T_{2n-1}(i\sqrt{d_k}/P)|\le(C_P n)^{2n-1}$. Consequently
+\[
+ \sum_k(\omega_k+2\pi)|v_k|
+ \le \epsilon\exp(2n\log n+C_P n)=\epsilon^{1/3+o(1)}.
+\]
+Thus $\|g_\pm'-d\|_\infty\le a$ for sufficiently small $\epsilon$.
+
+Since the nonzero Fourier coefficients of $\ell$ are purely imaginary, a cosine of amplitude $c_k$ added to $\ell$ contributes $c_k^2r_k(p)/2$ to $b_g$ and $c_k q/(q+d_k)$ to $Y$. Taking the difference gives
+\[
+ \Delta B=D(q),\qquad
+ \Delta Y=2\sum_k\frac{q u_k}{q+d_k}
+         =\frac{2\rho q^{2n-1}}{\prod_k(q+d_k)}.
+\]
+It follows that $\|\Delta F\|_\infty\le\delta$ and
+$\|\Delta J\|_\infty\le\exp(-4n\log n+C_Pn)=o(\epsilon)$.
+At zero, \eqref{st:total} gives $|\Delta B_0|=\delta(2n-1)/P$. Hence $\Omega_{B_0}(\epsilon)\asymp\epsilon K$.
+
+\subsection{Structural and diffusive resistances}
+
+\paragraph{Upper bound.}
+The ramp $\ell$ has sine amplitudes $-2d/\omega_k$. The sine and cosine responses in $Y$ are $-p\omega_k/(q+d_k)$ and $q/(q+d_k)$, respectively. Setting $Y_h=Y_g-Y_\ell$, we can remove the cross term between $\ell$ and $h$ by forming
+\begin{equation}\label{st:separate}
+ \mathcal B(p)=B(p)-b_\ell(p)-\frac{d}{p}\big[Y_h(p)-Y_h(-p)\big]
+ =\beta+\sum_{k\ge1}\frac{E_k}{1+q x_k},
+ \quad E_k=2|h_k|^2 .
+\end{equation}
+On $P/2\le p\le P$, \eqref{st:data} implies $|\Delta\mathcal B|\le C_P\epsilon$. Since $h(0)=h(1)$, Parseval's identity yields $\sum E_k/x_k=\|h'\|_2^2\le a^2$. Applying this identity directly to $g$ would overlook its endpoint jump.
+
+Choose $2m$ equally spaced $q_i$ in $[P^2/4,P^2]$, including both endpoints, and put $D=x_{m+1}$. Define
+\begin{equation}\label{st:filter}
+\begin{aligned}
+ Q(x)&=\prod_{k=1}^m(1-x/x_k)\,
+    \frac{1-T_m(1-2x/D)}{2m^2x/D},\\
+ H(x)&=\frac{Q(x)}{\prod_{i=1}^{2m}(1+q_i x)}
+      =\sum_{i=1}^{2m}\frac{w_i}{1+q_i x},\qquad
+ w_i=\frac{Q(-1/q_i)}{\prod_{j\ne i}(1-q_j/q_i)} .
+\end{aligned}
+\end{equation}
+The numerator has degree at most $2m-1$, and $T_m'(1)=m^2$ gives $Q(0)=1$. Hence $\sum w_i=1$. The first $m$ spectral points are zeros of $H$. For $k>m$, $x_k\le D$, all factors $1-x_k/x_j$ with $j\le m$ lie in $[0,1]$, and $|T_m(1-2x_k/D)|\le1$. Thus
+\[
+ 0\le x_k H(x_k)\le D/m^2,\qquad
+ 0\le\sum_i w_i\mathcal B(\sqrt{q_i})-\beta
+    =\sum_{k>m}E_k H(x_k)\le a^2D/m^2 .
+\]
+The last bound is $O(m^{-4})$. To quantify the cost in noise, use
+$|1-q_j/q_i|\ge c/m$ for $j\ne i$ and $1+1/(q_i x_k)\le C_Pm^2$ for $k\le m$. The recurrence for $T_m$ gives $|T_m(1+2/(q_iD))|\le(C_Pm^2)^m$, whence $\sum_i|w_i|\le\exp(C_Pm\log m)$ for $m\ge2$. Subtraction between the two models yields
+\[
+ |\Delta\beta|\le C m^{-4}+ C_P\epsilon\exp(C_Pm\log m).
+\]
+Taking $m=\lfloor cK\rfloor$ with $c$ sufficiently small makes the second term $O(\epsilon^{1/2})$. This proves the upper bound $C_PK^{-4}$ for $\beta$. Since $b_0=B_0-\beta$ and $\epsilon K=o(K^{-4})$, the same order holds for $b_0$.
+
+\paragraph{Lower bound.}
+We now construct a change in high-frequency diffusion that is nearly constant on the measured interval and can be offset by a change in $\beta$. Let $n=\lceil K\rceil$, $M=4n^2$ and $N=n+2$. Choose distinct frequencies
+\[
+ k_j=\lfloor M/j\rfloor\quad (1\le j\le n),\qquad
+ k_{n+1}=2M,\qquad k_{n+2}=3M .
+\]
+Put $X_j=x_{k_j}$ and $\xi_j=(2\pi M)^2X_j$. The Lagrange weights at zero for the $N$ nodes $X_j$ satisfy
+\[
+ \lambda_j=\prod_{i\ne j}\frac{X_i}{X_i-X_j}
+           =\prod_{i\ne j}\frac{k_j^2}{k_j^2-k_i^2},\qquad
+ \sum_j\lambda_j=1,\qquad \sum_j\lambda_j\xi_j=0.
+\]
+A partial fraction decomposition gives
+\begin{equation}\label{st:interp}
+ \sum_{j=1}^N\frac{\lambda_j}{1+qX_j}=1-E(q),
+ \qquad E(q)=\prod_{j=1}^N\frac{qX_j}{1+qX_j}.
+\end{equation}
+Indeed, multiplication by $\prod_i(1+qX_i)$ gives two polynomials of degree at most $N-1$ agreeing at all $q=-1/X_j$.
+
+To control the slopes, we show that $|\lambda_j|\le Cj^{-4}$ for $j\le n$ and that the last two weights are bounded. First omit the last two nodes and replace $k_j$ by $\nu_j=M/j$. For the resulting weights,
+\[
+ \prod_{\substack{i\le n\\i\ne j}}\frac{i^2}{|i^2-j^2|}
+ =\frac{2(n!)^2}{(n-j)!(n+j)!}
+ =2\prod_{i=1}^j\left(1-\frac{2i-1}{n+i}\right)
+ \le 2e^{-j^2/(2n)} .
+\]
+Rounding down changes $\nu_i-\nu_j$ by at most one and $\nu_i+\nu_j$ by at most two. Since $|\nu_i-\nu_j|=M|i-j|/(ij)\ge4|i-j|$, we may factor the difference of squares and apply $|\log(1+t)|\le2|t|$ for $|t|\le1/2$. The logarithm of the ratio of the rounded to the unrounded absolute weight is bounded above by
+\[
+ C\left(\frac{nj}{M}+
+   \sum_{\substack{i\le n\\i\ne j}}
+       \left[\frac{ij}{M|i-j|}+\frac nM\right]\right)
+ \le C\left(1+\frac{j^2\log(en)}{n^2}\right).
+\]
+The last inequality uses $i\le j+|i-j|$. The term proportional to $j^2$ is absorbed by $-j^2/(2n)$ for sufficiently large $n$. Restoring the two extra nodes supplies two factors, each bounded by $Cj^{-2}$. For either extra node $k_b$, the product over $i\le n$ is bounded by $\exp(C\sum_{i=1}^n i^{-2})$ since $k_i/k_b\le1/(2i)$. The remaining factor is constant. This proves the bounds on $\lambda_j$.
+
+Fix a sufficiently small constant $\kappa>0$, let $A=\kappa/n^2$ and take
+\begin{equation}\label{st:pair}
+\begin{aligned}
+ g_\pm(s)&=\ell(s)+A\sum_{j=1}^N
+  \big[(\xi_j^{-1}\pm\lambda_j\xi_j)\cos(\omega_{k_j}s)
+                 -\xi_j^{-1}\cos(2\pi s)\big],\\
+ \beta_\pm&=0.006\mp A^2 .
+\end{aligned}
+\end{equation}
+The endpoint constraint follows from $\sum_j\lambda_j\xi_j=0$, and the mean is unchanged. For $j\le n$ we have $\xi_j\asymp j^2$ and $\xi_j^{-1}+|\lambda_j|\xi_j\le Cj^{-2}$. The slope perturbation is therefore at most $CA(M\sum_{j=1}^n j^{-3}+M+1)\le C\kappa$, including the two extra nodes. This gives admissible models with $\beta_\pm$ in the prescribed interval.
+
+At frequency $k_j$ the difference of squared cosine amplitudes is $4A^2\lambda_j$. Using \eqref{st:interp} and $\sum_j\lambda_j\xi_j=0$ gives
+\begin{align*}
+ \Delta b_g(p)&=2A^2[1-E(q)],\qquad \Delta B(p)=-2A^2 E(q),\\
+ \Delta Y(p)&=-2A\sum_j\frac{\lambda_j\xi_j}{1+qX_j}
+             =-2A(2\pi M)^2 E(q)/q .
+\end{align*}
+At $q=0$ the last expression is understood by continuity. Since $\max_j X_j\le C/n^2$, both $E(q)$ and $E(q)/q$ are bounded by $C_P(C_P/n^2)^{N-1}$ throughout the interval. Even with the polynomial prefactors, both raw data gaps are at most $\exp(-2n\log n+O_P(n))=o(\epsilon)$. Yet $|\Delta\beta|=|\Delta b_0|=2\kappa^2n^{-4}$ and $\Delta B_0=0$. This establishes the matching lower bounds for both components.
+
+\subsection{The equilibrium profile}
+
+\paragraph{Upper bound.}
+Let $f=g_1-g_2$, $R=\|f\|_2$ and $p_j=P/2+jP/(2n)$ for $0\le j\le n$. Since $p_j\ge P/2$, the flux bound in \eqref{st:data} yields
+$|\int_0^1e^{p_js}f(s)\,ds|\le C_P\epsilon$. Set
+\[
+  z=e^{Ps/(2n)},\qquad x=\frac{z-1}{e^{P/(2n)}-1}.
+\]
+The map $s\mapsto x$ and its inverse are uniformly Lipschitz on $[0,1]$. There exists a polynomial $Q_n$ of degree at most $n$ such that
+\begin{equation}\label{st:poly}
+ \|f(s)-Q_n(x(s))\|_\infty\le C_P/n,\qquad
+ Q_n(x(s))=\sum_{j=0}^{n} c_j z^j,\qquad
+ \sum_{j=0}^n |c_j|\le(C_P n)^n.
+\end{equation}
+
+For completeness, put $x=(1+\cos t)/2$. Convolve the resulting even periodic function $f(s(x(t)))$ with the kernel
+$[\sin(mt/2)/\sin(t/2)]^4$, normalized to unit integral, where $m=\lfloor n/2\rfloor+1$. Before normalization the kernel is bounded by $C\min(m^4,|t|^{-4})$ on $[-\pi,\pi]$ and bounded below by $c m^4$ for $|t|\le1/m$. Its mass is of order $m^3$ and its first absolute moment is $O(m^2)$. The Lipschitz bound then gives an approximation error $O_P(m^{-1})$. The convolution is an even trigonometric polynomial of degree at most $2m-2$, hence a polynomial $Q_n(x)$. Its coefficients in the basis $T_j(2x-1)$ are bounded by $2\|Q_n\|_\infty$ by cosine orthogonality. The recurrence for $T_j(2x-1)$ bounds the sum of its absolute monomial coefficients by $7^j$. Substituting $x=(z-1)/(e^{P/(2n)}-1)$ costs at most another factor $(C_P n)^j$ per basis element, proving \eqref{st:poly}.
+
+Splitting one factor of $f$ into the approximant and its remainder gives
+\[
+ R^2\le\int_0^1e^{Ps/2}f(s)^2\,ds
+ \le C_P R/n+
+ \sum_{j=0}^{n}|c_j|\left|\int_0^1e^{p_js}f(s)\,ds\right|
+ \le C_P R/n+C_P\epsilon(C_Pn)^n .
+\]
+For $n=\lfloor K/2\rfloor$ the final term is $\epsilon^{1/2+o(1)}$, which yields $R\le C_P/K$.
+
+\paragraph{Lower bound.}
+Take an even $n\sim2K$ and set $t=2s-1$. Define
+\[
+ w_n(s)=\frac{(1-t^2)^{3/2}T_n(t)}{2(n+3)},\qquad
+ g_\pm=\ell\pm a w_n,\qquad\beta_\pm=0.006 .
+\]
+The perturbation vanishes at the endpoints, is symmetric about $s=1/2$ and satisfies $|w_n'|\le[3|t|\sqrt{1-t^2}+n(1-t^2)]/(n+3)\le1$. With $t=\cos\theta$, the moment $\int_0^1s^j w_n(s)\,ds$ is proportional to the $n$th cosine coefficient of $(1+\cos\theta)^j\sin^4\theta$. Thus all moments of order $j<n-4$ vanish, including the mean. Moreover,
+\[
+ \|w_n\|_2^2=
+ \frac{1}{8(n+3)^2}\int_0^\pi\sin^7\theta\,\cos^2(n\theta)\,d\theta
+ \asymp n^{-2}.
+\]
+Indeed the oscillatory term in $2\cos^2(n\theta)=1+\cos(2n\theta)$ contributes $O(1/n)$ to the integral by integration by parts. Symmetry makes the Fourier coefficients of $w_n$ real, so the two profiles give exactly the same $F$ at every velocity. Taylor expansion of $e^{p(s-1/2)}$ through degree $n-5$, followed by the moment cancellations and $Z_c(p)\ge1$, yields
+\[
+ \|\Delta J\|_{\infty,[-P,P]}
+ \le\frac{aP}{n+3}\, e^{P/2}
+       \frac{(P/2)^{n-4}}{(n-4)!}=o(\epsilon).
+\]
+Both constraints in \eqref{st:data} hold while
+$\|\Delta g\|_2=2a\|w_n\|_2\ge c/K$. This proves the last lower bound.
